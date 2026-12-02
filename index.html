@@ -27,6 +27,7 @@
             <a href="surveying.html" class="">Surveying</a>
             <a href="engineering-drawing.html" class="">Engineering Drawing</a>
             <a href="earth-work.html" class="">Earth Work</a>
+            <a href="contoor.html" class="">Contour &amp; DTM (Contoor)</a>
             <a href="billing.html" class="">Billing &amp; QS</a>
           </div>
         </div>
@@ -52,7 +53,7 @@
   <section class="section">
     <div class="container">
       <h2 style="color: #0f233c; margin-bottom: 24px; font-size: 1.85rem;">Our Core Engineering Divisions</h2>
-      <div class="grid-4">
+      <div class="grid-3">
         <div class="card">
           <h3>Surveying</h3>
           <p>DGPS, Total Station topographical surveys, highway alignment, and contour mapping.</p>
@@ -69,9 +70,19 @@
           <a href="earth-work.html" class="btn-primary">Open Earth Work</a>
         </div>
         <div class="card">
+          <h3>Contour &amp; DTM (Contoor)</h3>
+          <p>Interactive TIN mesh, minor/major contours, alignment chainages, L-section, OGL CSV &amp; DXF export.</p>
+          <a href="contoor.html" class="btn-primary">Open Contour Tool</a>
+        </div>
+        <div class="card">
           <h3>Billing &amp; QS</h3>
           <p>RA bills, Measurement Books (MB), BOQ preparation, and final contractor reconciliation.</p>
           <a href="billing.html" class="btn-primary">Open Billing</a>
+        </div>
+        <div class="card">
+          <h3>Contact Us</h3>
+          <p>Get project estimates, field survey scheduling, and direct engineering support.</p>
+          <a href="contact.html" class="btn-primary">Contact Us</a>
         </div>
       </div>
     </div>
@@ -89,6 +100,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="earth-work.html">Earth Work Portal</a></li>
+          <li><a href="contoor.html">Contour &amp; DTM Portal</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </div>
@@ -98,6 +110,7 @@
           <li><a href="surveying.html">Surveying</a></li>
           <li><a href="engineering-drawing.html">Engineering Drawing</a></li>
           <li><a href="earth-work.html">Earth Work</a></li>
+          <li><a href="contoor.html">Contour &amp; DTM (Contoor)</a></li>
           <li><a href="billing.html">Billing &amp; QS</a></li>
         </ul>
       </div>
@@ -106,5 +119,23 @@
       <p>&copy; 2026 Unique Consultancy. All Rights Reserved.</p>
     </div>
   </footer>
+<script>
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    const key = e.key.toLowerCase();
+    const ctrlOrCmd = e.ctrlKey || e.metaKey;
+
+    if (
+      (ctrlOrCmd && ["s", "u"].includes(key)) ||
+      e.key === "F12" ||
+      (ctrlOrCmd && e.shiftKey && ["i", "j", "c"].includes(key))
+    ) {
+      e.preventDefault();
+    }
+  });
+</script>
 </body>
 </html>

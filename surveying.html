@@ -27,6 +27,7 @@
             <a href="surveying.html" class="active-sub">Surveying</a>
             <a href="engineering-drawing.html" class="">Engineering Drawing</a>
             <a href="earth-work.html" class="">Earth Work</a>
+            <a href="contoor.html" class="">Contour &amp; DTM (Contoor)</a>
             <a href="billing.html" class="">Billing &amp; QS</a>
           </div>
         </div>
@@ -75,6 +76,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="earth-work.html">Earth Work Portal</a></li>
+          <li><a href="contoor.html">Contour &amp; DTM Portal</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </div>
@@ -84,6 +86,7 @@
           <li><a href="surveying.html">Surveying</a></li>
           <li><a href="engineering-drawing.html">Engineering Drawing</a></li>
           <li><a href="earth-work.html">Earth Work</a></li>
+          <li><a href="contoor.html">Contour &amp; DTM (Contoor)</a></li>
           <li><a href="billing.html">Billing &amp; QS</a></li>
         </ul>
       </div>
@@ -92,5 +95,23 @@
       <p>&copy; 2026 Unique Consultancy. All Rights Reserved.</p>
     </div>
   </footer>
+<script>
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    const key = e.key.toLowerCase();
+    const ctrlOrCmd = e.ctrlKey || e.metaKey;
+
+    if (
+      (ctrlOrCmd && ["s", "u"].includes(key)) ||
+      e.key === "F12" ||
+      (ctrlOrCmd && e.shiftKey && ["i", "j", "c"].includes(key))
+    ) {
+      e.preventDefault();
+    }
+  });
+</script>
 </body>
 </html>

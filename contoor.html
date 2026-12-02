@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contour &amp; DTM CAD | Unique Consultancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cadbg: '#0d1015',
+            cadpanel: '#141922',
+            cadcard: '#1a202c',
+            cadborder: '#283142',
+            cadaccent: '#0ea5e9',
+            cadamber: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="contoor-page-body">
+  <header class="site-header no-print">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-img-wrap"><img src="logo.svg" alt="Unique Consultancy Logo"></span>
+        <div class="logo-text">
+          <strong>UNIQUE <span>CONSULTANCY</span></strong>
+          <small>Accuracy is our identity &bull; Civil &amp; Infrastructure Engineers</small>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html" class="">Home</a>
+        <div class="dropdown">
+          <button type="button" class="dropbtn active">
+            Services &#9662;
+          </button>
+          <div class="dropdown-content">
+            <a href="surveying.html" class="">Surveying</a>
+            <a href="engineering-drawing.html" class="">Engineering Drawing</a>
+            <a href="earth-work.html" class="">Earth Work</a>
+            <a href="contoor.html" class="active-sub">Contour &amp; DTM (Contoor)</a>
+            <a href="billing.html" class="">Billing &amp; QS</a>
+          </div>
+        </div>
+        <a href="contact.html" class="">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner no-print">
+    <div class="container">
+      <div class="breadcrumb">Home / Services / Contour &amp; DTM (Contoor)</div>
+      <h1>Contour &amp; DTM CAD Workspace</h1>
+    </div>
+  </section>
+
+  <div class="contoor-workspace">
+    
+
+  <!-- TOP RIBBON HEADER -->
+  <header class="no-print bg-[#141922] border-b border-[#283142] px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-md">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm sm:text-base tracking-tight text-white">CivilDTM Pro</span>
+          <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">SW-DTM / Civil</span>
+        </div>
+        <p class="text-[11px] text-slate-400 hidden sm:block">TIN Surface • Contours • Alignment • L-Section • X-Section • OGL CSV</p>
+      </div>
+    </div>
+
+    <!-- Workspace View Switcher -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button id="tab-plan" class="tab-pill active" onclick="setWorkspaceTab('plan')">Plan & TIN</button>
+      <button id="tab-lsection" class="tab-pill" onclick="setWorkspaceTab('lsection')">L-Section</button>
+      <button id="tab-xsection" class="tab-pill" onclick="setWorkspaceTab('xsection')">Cross-Sections</button>
+      <button id="tab-sheet" class="tab-pill" onclick="setWorkspaceTab('sheet')">All Sheet</button>
+    </div>
+
+    <!-- Preset & Quick Actions -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <select id="preset-select" class="cad-input !w-auto text-xs font-medium" onchange="loadPresetTerrain(this.value)">
+        <option value="highway">Sample: Highway Hill & Valley</option>
+        <option value="saddle">Sample: Rolling Ridge & Saddle</option>
+        <option value="borrow">Sample: Borrow Pit & Cut-Fill</option>
+      </select>
+      <button type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer" onclick="openImportPointsModal()">
+        Import Survey Data
+      </button>
+      <button class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer" onclick="exportSpecifiedOffsetsOGLCSV()">
+        Export Offset OGL CSV
+      </button>
+      <button class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white cursor-pointer" onclick="exportDXF()">
+        Export DXF
+      </button>
+    </div>
+  </header>
+
+  <!-- CAD ACTION RIBBON -->
+  
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-x-hidden lg:overflow-hidden">
+
+    <!-- LEFT SIDEBAR: SURVEY POINTS & ALIGNMENT -->
+    <aside class="no-print w-full lg:w-72 bg-[#141922] border-b lg:border-b-0 lg:border-r border-[#283142] flex flex-col shrink-0 max-h-72 lg:max-h-full overflow-y-auto">
+      <div class="p-3 border-b border-[#283142] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Chainage & Offsets</h2>
+          <span id="align-length-badge" class="text-[11px] font-mono text-sky-400">Len: 0.0m</span>
+        </div>
+
+        <!-- Chainage Interval Setting -->
+        <div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+            <label for="cfg-chainage-interval">Chainage Interval (m)</label>
+            <span id="lbl-chainage-val" class="font-mono text-sky-300 font-semibold">20m</span>
+          </div>
+          <input id="cfg-chainage-interval" type="number" min="1" max="500" step="1" value="20" class="cad-input font-mono mb-1.5" onchange="setChainageInterval(this.value)" />
+          <div class="grid grid-cols-5 gap-1">
+            <button type="button" class="py-1 rounded text-[10px] font-mono bg-[#0f141d] hover:bg-sky-500/20 border border-[#2c3648] text-slate-300 cursor-pointer" onclick="setChainageInterval(5)">5m</button>
+            <button type="button" class="py-1 rounded text-[10px] font-mono bg-[#0f141d] hover:bg-sky-500/20 border border-[#2c3648] text-slate-300 cursor-pointer" onclick="setChainageInterval(10)">10m</button>
+            <button type="button" class="py-1 rounded text-[10px] font-mono bg-[#0f141d] hover:bg-sky-500/20 border border-[#2c3648] text-slate-300 cursor-pointer" onclick="setChainageInterval(20)">20m</button>
+            <button type="button" class="py-1 rounded text-[10px] font-mono bg-[#0f141d] hover:bg-sky-500/20 border border-[#2c3648] text-slate-300 cursor-pointer" onclick="setChainageInterval(25)">25m</button>
+            <button type="button" class="py-1 rounded text-[10px] font-mono bg-[#0f141d] hover:bg-sky-500/20 border border-[#2c3648] text-slate-300 cursor-pointer" onclick="setChainageInterval(50)">50m</button>
+          </div>
+        </div>
+
+        <!-- Specified Left / Right Offsets -->
+        <div>
+          <label for="cfg-left-offsets" class="block text-[11px] text-slate-400 mb-1">Left Offsets (m, negative or positive)</label>
+          <input id="cfg-left-offsets" type="text" value="-10, -5, -2.5" class="cad-input font-mono" onchange="rebuildSurfaceAndSections()" />
+        </div>
+        <div>
+          <label for="cfg-right-offsets" class="block text-[11px] text-slate-400 mb-1">Right Offsets (m)</label>
+          <input id="cfg-right-offsets" type="text" value="2.5, 5, 10" class="cad-input font-mono" onchange="rebuildSurfaceAndSections()" />
+        </div>
+        <div class="flex gap-1.5 pt-0.5">
+          <button type="button" class="flex-1 py-1.5 px-2 rounded-md text-[11px] font-semibold bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/40 text-sky-300 cursor-pointer" onclick="rebuildSurfaceAndSections()">
+            Apply Offsets
+          </button>
+          <button type="button" class="py-1.5 px-2.5 rounded-md text-[11px] font-semibold bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 cursor-pointer" onclick="exportSpecifiedOffsetsOGLCSV()">
+            OGL CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Survey Points List -->
+      <div class="p-3 flex-1 flex flex-col min-h-0">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Survey Points (<span id="pt-count">0</span>)</h3>
+          <button type="button" class="text-[11px] text-rose-400 hover:text-rose-300 cursor-pointer" onclick="clearSurveyPoints()">Clear</button>
+        </div>
+        <div class="overflow-y-auto border border-[#283142] rounded-lg bg-[#0f141d] max-h-44 lg:flex-1">
+          <table class="w-full text-[11px] font-mono text-left">
+            <thead class="bg-[#18202c] text-slate-400 sticky top-0">
+              <tr>
+                <th class="py-1.5 px-2">ID</th>
+                <th class="py-1.5 px-1.5">E/X</th>
+                <th class="py-1.5 px-1.5">N/Y</th>
+                <th class="py-1.5 px-2 text-right">Elev</th>
+              </tr>
+            </thead>
+            <tbody id="points-tbody" class="divide-y divide-[#1e2736]"></tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER VIEWPORT: CANVAS + L-SECTION + X-SECTION -->
+    <main class="flex-1 flex flex-col min-w-0 min-h-0 overflow-y-auto lg:overflow-hidden bg-[#0d1015]">
+
+      <!-- PLAN / TIN / CONTOUR VIEW -->
+      <section id="view-plan" class="relative flex-1 min-h-[420px] lg:min-h-0 cad-canvas-grid overflow-hidden">
+        <canvas id="cad-canvas" class="block w-full h-full cursor-crosshair"></canvas>
+
+        <!-- Floating Canvas Legend & Quick Toggles -->
+        <div class="no-print absolute top-3 left-3 bg-[#141922]/90 backdrop-blur border border-[#283142] rounded-lg px-3 py-2 text-[11px] space-y-1 pointer-events-auto">
+          <div class="flex items-center gap-2">
+            <input id="chk-show-tin" type="checkbox" class="accent-sky-500" onchange="renderCanvas()" />
+            <label for="chk-show-tin" class="text-slate-300 cursor-pointer">Show TIN Triangles (<span id="tin-count">0</span>)</label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="chk-show-contours" type="checkbox" checked class="accent-sky-500" onchange="renderCanvas()" />
+            <label for="chk-show-contours" class="text-slate-300 cursor-pointer">Show Contours (<span id="contour-count">0</span>)</label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="chk-show-offsets" type="checkbox" checked class="accent-emerald-500" onchange="renderCanvas()" />
+            <label for="chk-show-offsets" class="text-slate-300 cursor-pointer">Show Offset Alignments</label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="chk-show-xsec-lines" type="checkbox" checked class="accent-rose-500" onchange="renderCanvas()" />
+            <label for="chk-show-xsec-lines" class="text-slate-300 cursor-pointer">Show X-Sec Lines & Chainages</label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="chk-show-pts" type="checkbox" checked class="accent-amber-500" onchange="renderCanvas()" />
+            <label for="chk-show-pts" class="text-slate-300 cursor-pointer">Show Survey Points</label>
+          </div>
+        </div>
+
+        <div class="no-print absolute top-3 right-3 bg-[#141922]/90 backdrop-blur border border-[#283142] rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300 flex items-center gap-2">
+          <span>Drag: Pan</span>
+          <span class="text-slate-600">•</span>
+          <span>Wheel: Zoom</span>
+          <span id="draw-mode-badge" class="hidden px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">Drawing Alignment (Click to add PI, Esc/Btn to finish)</span>
+        </div>
+      </section>
+
+      <!-- L-SECTION & CROSS-SECTION DRAWER / VIEWS -->
+      <section id="view-sections" class="hidden bg-[#121720] border-t border-[#283142] p-3 grid grid-cols-1 xl:grid-cols-2 gap-3 shrink-0 lg:h-[310px] overflow-y-auto">
+        <!-- L-Section Panel -->
+        <div id="panel-lsection" class="bg-[#161c27] border border-[#283142] rounded-xl p-3 flex flex-col min-h-[240px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400">Longitudinal Section (L-Section)</h3>
+              <p class="text-[11px] text-slate-400">EGL along Centreline • Interval: <span id="lsec-int-label" class="font-mono text-slate-200">20m</span></p>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-mono">
+              <span class="text-emerald-400">Min EGL: <strong id="lsec-min-egl">-</strong></span>
+              <span class="text-amber-400">Max EGL: <strong id="lsec-max-egl">-</strong></span>
+            </div>
+          </div>
+          <div class="flex-1 min-h-[175px] bg-[#0d121a] rounded-lg border border-[#232c3b] overflow-hidden">
+            <canvas id="lsection-canvas" class="block w-full h-full"></canvas>
+          </div>
+        </div>
+
+        <!-- Cross-Section Panel -->
+        <div id="panel-xsection" class="bg-[#161c27] border border-[#283142] rounded-xl p-3 flex flex-col min-h-[240px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Cross-Section (X-Section) & OGL</h3>
+              <p class="text-[11px] text-slate-400">Transverse OGL + Specified Left/Right Offsets</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="xsec-chainage-select" class="text-[11px] text-slate-400">Chainage:</label>
+              <select id="xsec-chainage-select" class="cad-input !w-auto font-mono text-xs py-1" onchange="selectChainageStation(Number(this.value))"></select>
+            </div>
+          </div>
+          <div class="flex-1 min-h-[175px] bg-[#0d121a] rounded-lg border border-[#232c3b] overflow-hidden">
+            <canvas id="xsection-canvas" class="block w-full h-full"></canvas>
+          </div>
+          <div id="xsec-offset-summary" class="mt-2 text-[11px] font-mono text-slate-300 flex flex-wrap gap-2 overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- COMMAND LINE & TELEMETRY STATUS BAR -->
+      <footer class="no-print bg-[#10141c] border-t border-[#283142] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <div id="cad-cmd-log" class="text-sky-300 truncate max-w-full sm:max-w-xl">Command: Ready.</div>
+        <div class="flex flex-wrap items-center gap-3 text-slate-400">
+          <span>E/X: <strong id="hud-x" class="text-slate-200">0.00</strong></span>
+          <span>N/Y: <strong id="hud-y" class="text-slate-200">0.00</strong></span>
+          <span>Elev/Z: <strong id="hud-z" class="text-emerald-400">-</strong></span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- RIGHT SIDEBAR: DTM & CONTOUR PARAMETERS -->
+    <aside class="no-print w-full lg:w-72 bg-[#141922] border-t lg:border-t-0 lg:border-l border-[#283142] p-3 space-y-3 shrink-0 overflow-y-auto">
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Surface & Contour Controls</h2>
+        <div class="space-y-2.5">
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <label for="cfg-minor-int">Minor Contour (m)</label>
+              <span id="val-minor-int" class="font-mono text-slate-200">1.0</span>
+            </div>
+            <input id="cfg-minor-int" type="number" min="0.1" max="50" step="0.1" value="1.0" class="cad-input font-mono" onchange="rebuildSurfaceAndSections()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <label for="cfg-major-int">Major Contour (m)</label>
+              <span id="val-major-int" class="font-mono text-slate-200">5.0</span>
+            </div>
+            <input id="cfg-major-int" type="number" min="0.5" max="200" step="0.5" value="5.0" class="cad-input font-mono" onchange="rebuildSurfaceAndSections()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <label for="cfg-max-edge">Max TIN Edge Filter (m)</label>
+              <span id="val-max-edge" class="font-mono text-sky-300">120m</span>
+            </div>
+            <input id="cfg-max-edge" type="range" min="20" max="500" step="5" value="120" class="w-full accent-sky-500 cursor-pointer" oninput="document.getElementById('val-max-edge').textContent = this.value + 'm'; rebuildSurfaceAndSections();" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <label for="cfg-smooth">Contour Smoothing</label>
+              <span id="val-smooth" class="font-mono text-sky-300">2</span>
+            </div>
+            <input id="cfg-smooth" type="range" min="0" max="4" step="1" value="2" class="w-full accent-sky-500 cursor-pointer" oninput="document.getElementById('val-smooth').textContent = this.value; rebuildSurfaceAndSections();" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div>
+              <label for="cfg-minor-color" class="block text-[11px] text-slate-400 mb-1">Minor Color</label>
+              <input id="cfg-minor-color" type="color" value="#38bdf8" class="w-full h-7 rounded bg-[#0f141d] border border-[#2c3648] cursor-pointer" onchange="renderCanvas()" />
+            </div>
+            <div>
+              <label for="cfg-major-color" class="block text-[11px] text-slate-400 mb-1">Major Color</label>
+              <input id="cfg-major-color" type="color" value="#f59e0b" class="w-full h-7 rounded bg-[#0f141d] border border-[#2c3648] cursor-pointer" onchange="renderCanvas()" />
+            </div>
+          </div>
+
+          <div>
+            <label for="cfg-label-spacing" class="block text-[11px] text-slate-400 mb-1">Contour Label Every (N)</label>
+            <input id="cfg-label-spacing" type="number" min="1" max="50" step="1" value="6" class="cad-input font-mono" onchange="renderCanvas()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadway Cross-Section Geometry -->
+      <div class="pt-2 border-t border-[#283142] space-y-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Roadway X-Section Geometry</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="cfg-road-width" class="block text-[11px] text-slate-400 mb-1">Half Carriage (m)</label>
+            <input id="cfg-road-width" type="number" min="1" max="30" step="0.5" value="3.5" class="cad-input font-mono" onchange="rebuildSurfaceAndSections()" />
+          </div>
+          <div>
+            <label for="cfg-shoulder-width" class="block text-[11px] text-slate-400 mb-1">Shoulder (m)</label>
+            <input id="cfg-shoulder-width" type="number" min="0" max="15" step="0.5" value="1.5" class="cad-input font-mono" onchange="rebuildSurfaceAndSections()" />
+          </div>
+          <div>
+            <label for="cfg-cut-slope" class="block text-[11px] text-slate-400 mb-1">Cut Slope (H:1)</label>
+            <input id="cfg-cut-slope" type="number" min="0.2" max="10" step="0.2" value="1.0" class="cad-input font-mono" onchange="rebuildSurfaceAndSections()" />
+          </div>
+          <div>
+            <label for="cfg-fill-slope" class="block text-[11px] text-slate-400 mb-1">Fill Slope (H:1)</label>
+            <input id="cfg-fill-slope" type="number" min="0.5" max="10" step="0.2" value="1.5" class="cad-input font-mono" onchange="rebuildSurfaceAndSections()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Alignment PIs Quick Inspector -->
+      <div class="pt-2 border-t border-[#283142]">
+        <div class="flex items-center justify-between mb-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Alignment PIs (<span id="pi-count">0</span>)</h3>
+          <button type="button" class="text-[11px] text-sky-400 hover:underline cursor-pointer" onclick="openAlignmentModal()">Edit/Paste</button>
+        </div>
+        <div id="pi-list" class="max-h-36 overflow-y-auto space-y-1 text-[11px] font-mono bg-[#0f141d] p-2 rounded-lg border border-[#283142]"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- IMPORT / PASTE SURVEY POINTS MODAL -->
+  <div id="import-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#141922] border border-[#283142] rounded-xl w-full max-w-lg p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Import or Paste Survey Points (ID, E/X, N/Y, Elev)</h3>
+        <button type="button" class="text-slate-400 hover:text-white cursor-pointer" onclick="closeModal('import-modal')">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Paste comma, semicolon, tab, or space separated rows (e.g., <code class="text-sky-300">P1, 100.0, 200.0, 45.25</code>).</p>
+      <textarea id="import-points-text" rows="8" class="cad-input font-mono text-xs" placeholder="P1, 100, 100, 10.5&#10;P2, 140, 105, 12.1&#10;P3, 180, 110, 14.0"></textarea>
+      <div class="flex items-center justify-between gap-2">
+        <label class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1e2636] hover:bg-[#273247] text-slate-200 cursor-pointer">
+          Load CSV/TXT File
+          <input type="file" accept=".csv,.txt,.pts,.xyz" class="hidden" onchange="handlePointsFileUpload(event)" />
+        </label>
+        <div class="flex gap-2">
+          <button type="button" class="px-3 py-1.5 rounded-lg text-xs bg-[#1e2636] text-slate-300 cursor-pointer" onclick="closeModal('import-modal')">Cancel</button>
+          <button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white cursor-pointer" onclick="applyImportedPoints()">Apply Points</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SINGLE POINT MODAL -->
+  <div id="addpoint-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#141922] border border-[#283142] rounded-xl w-full max-w-sm p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Add Survey Point</h3>
+        <button type="button" class="text-slate-400 hover:text-white cursor-pointer" onclick="closeModal('addpoint-modal')">✕</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">Point ID</label>
+          <input id="new-pt-id" type="text" class="cad-input font-mono" value="PT-NEW" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Easting / X (m)</label>
+          <input id="new-pt-x" type="number" step="0.01" class="cad-input font-mono" value="150" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Northing / Y (m)</label>
+          <input id="new-pt-y" type="number" step="0.01" class="cad-input font-mono" value="150" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Elevation / Z (m)</label>
+          <input id="new-pt-z" type="number" step="0.01" class="cad-input font-mono" value="15.0" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" class="px-3 py-1.5 rounded-lg text-xs bg-[#1e2636] text-slate-300 cursor-pointer" onclick="closeModal('addpoint-modal')">Cancel</button>
+        <button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer" onclick="addSingleSurveyPoint()">Add Point</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORT / PASTE ALIGNMENT MODAL -->
+  <div id="alignment-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#141922] border border-[#283142] rounded-xl w-full max-w-lg p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white">Import or Paste Road Alignment PIs (E/X, N/Y)</h3>
+        <button type="button" class="text-slate-400 hover:text-white cursor-pointer" onclick="closeModal('alignment-modal')">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Enter one centerline PI per line as <code class="text-amber-300">X, Y</code> (or <code class="text-amber-300">PI1, X, Y</code>). Supports CSV/TXT files or direct paste.</p>
+      <textarea id="import-align-text" rows="7" class="cad-input font-mono text-xs"></textarea>
+      <div class="flex items-center justify-between gap-2">
+        <label class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1e2636] hover:bg-[#273247] text-slate-200 cursor-pointer">
+          Load Alignment CSV/TXT
+          <input type="file" accept=".csv,.txt,.dxf" class="hidden" onchange="handleAlignmentFileUpload(event)" />
+        </label>
+        <div class="flex gap-2">
+          <button type="button" class="px-3 py-1.5 rounded-lg text-xs bg-[#1e2636] text-slate-300 cursor-pointer" onclick="closeModal('alignment-modal')">Cancel</button>
+          <button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white cursor-pointer" onclick="applyImportedAlignment()">Apply Alignment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="cad-toast" class="fixed bottom-12 right-4 z-50 hidden bg-[#1b2433] border border-sky-500/50 text-slate-100 text-xs px-3.5 py-2 rounded-lg shadow-xl"></div>
+
+  <script>
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let surveyPoints = [];
+    let tinTriangles = [];
+    let contourPolylines = [];
+    let alignmentPoints = [];
+    let isDrawingAlignment = false;
+    let chainageInterval = 20;
+    let selectedStationChainage = 0;
+    let sampledStations = [];
+    let activeWorkspaceTab = 'plan';
+
+    // Pan & Zoom state for Plan Canvas
+    let viewScale = 2.2;
+    let viewOffsetX = 40;
+    let viewOffsetY = 40;
+    let isPanning = false;
+    let panStartX = 0;
+    let panStartY = 0;
+    let panOriginX = 0;
+    let panOriginY = 0;
+    let mouseMovedDuringDrag = false;
+
+    // =========================================================================
+    // UI FEEDBACK & HELPERS
+    // =========================================================================
+    function logCommand(msg) {
+      const el = document.getElementById('cad-cmd-log');
+      if (el) el.textContent = 'Command: ' + msg;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('cad-toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function parseOffsetList(str) {
+      if (!str) return [];
+      return str
+        .split(/[,;\s]+/)
+        .map(s => parseFloat(s.trim()))
+        .filter(n => !Number.isNaN(n) && Math.abs(n) > 1e-6);
+    }
+
+    function formatChainage(ch) {
+      const km = Math.floor(Math.max(0, ch) / 1000);
+      const rem = (Math.max(0, ch) % 1000).toFixed(2).padStart(6, '0');
+      return `${km}+${rem}`;
+    }
+
+    // =========================================================================
+    // WORKSPACE TABS & CHAINAGE INTERVAL
+    // =========================================================================
+    function setWorkspaceTab(tab) {
+      activeWorkspaceTab = tab;
+      ['plan', 'lsection', 'xsection', 'sheet'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        if (btn) btn.classList.toggle('active', t === tab);
+      });
+
+      const viewPlan = document.getElementById('view-plan');
+      const viewSections = document.getElementById('view-sections');
+      const panelL = document.getElementById('panel-lsection');
+      const panelX = document.getElementById('panel-xsection');
+
+      if (!viewPlan || !viewSections || !panelL || !panelX) return;
+
+      if (tab === 'plan') {
+        viewPlan.classList.remove('hidden');
+        viewPlan.style.flex = '1 1 0%';
+        viewSections.classList.add('hidden');
+        panelL.classList.add('hidden');
+        panelX.classList.add('hidden');
+      } else if (tab === 'lsection') {
+        viewPlan.classList.add('hidden');
+        viewSections.classList.remove('hidden');
+        viewSections.style.flex = '1 1 0%';
+        viewSections.style.height = 'auto';
+        viewSections.classList.remove('xl:grid-cols-2');
+        viewSections.classList.add('grid-cols-1');
+        panelL.classList.remove('hidden');
+        panelX.classList.add('hidden');
+      } else if (tab === 'xsection') {
+        viewPlan.classList.add('hidden');
+        viewSections.classList.remove('hidden');
+        viewSections.style.flex = '1 1 0%';
+        viewSections.style.height = 'auto';
+        viewSections.classList.remove('xl:grid-cols-2');
+        viewSections.classList.add('grid-cols-1');
+        panelL.classList.add('hidden');
+        panelX.classList.remove('hidden');
+      } else {
+        viewPlan.classList.remove('hidden');
+        viewPlan.style.flex = '1 1 0%';
+        viewSections.classList.remove('hidden');
+        viewSections.style.flex = '';
+        viewSections.style.height = '';
+        viewSections.classList.remove('grid-cols-1');
+        viewSections.classList.add('xl:grid-cols-2');
+        panelL.classList.remove('hidden');
+        panelX.classList.remove('hidden');
+      }
+
+      setTimeout(() => {
+        resizeCanvas();
+        if (tab === 'plan' || tab === 'sheet') {
+          zoomToFit();
+        }
+        drawLSection();
+        drawXSection();
+      }, 30);
+    }
+
+    function setChainageInterval(val) {
+      const num = parseFloat(val);
+      if (Number.isNaN(num) || num <= 0) {
+        showToast('Please enter a valid positive chainage interval (m).');
+        return;
+      }
+      chainageInterval = num;
+      const input = document.getElementById('cfg-chainage-interval');
+      if (input && Number(input.value) !== num) input.value = num;
+      const lbl = document.getElementById('lbl-chainage-val');
+      if (lbl) lbl.textContent = `${num}m`;
+      const lsecLbl = document.getElementById('lsec-int-label');
+      if (lsecLbl) lsecLbl.textContent = `${num}m`;
+
+      recalculateStationsAndSections();
+      renderCanvas();
+      logCommand(`Chainage interval set to ${num}m.`);
+    }
+
+    // =========================================================================
+    // TERRAIN PRESETS
+    // =========================================================================
+    function loadPresetTerrain(preset) {
+      surveyPoints = [];
+      let idCounter = 1;
+      const cols = 14;
+      const rows = 14;
+      const spacing = 18;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = 40 + c * spacing + Math.sin(r * 1.1 + c) * 2.2;
+          const y = 40 + r * spacing + Math.cos(c * 0.9 - r) * 2.2;
+          let z = 100;
+
+          if (preset === 'highway') {
+            const nx = (c - cols / 2) / (cols / 2);
+            const ny = (r - rows / 2) / (rows / 2);
+            z = 104
+              + 8.5 * Math.exp(-((nx - 0.25) ** 2 + (ny + 0.2) ** 2) * 3.2)
+              - 6.5 * Math.exp(-((nx + 0.3) ** 2 + (ny - 0.25) ** 2) * 3.0)
+              + 1.8 * nx + 1.2 * ny;
+          } else if (preset === 'saddle') {
+            const nx = (c - cols / 2) / (cols / 2);
+            const ny = (r - rows / 2) / (rows / 2);
+            z = 110 + 9 * (nx * nx - ny * ny) + 3.5 * Math.cos(nx * 3) * Math.cos(ny * 3);
+          } else if (preset === 'borrow') {
+            const dx = x - 165;
+            const dy = y - 165;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            z = 108 - (dist < 65 ? (1 - dist / 65) * 9.5 : 0) + 0.02 * x;
+          }
+
+          surveyPoints.push({
+            id: 'P' + idCounter++,
+            x: Number(x.toFixed(2)),
+            y: Number(y.toFixed(2)),
+            z: Number(z.toFixed(2)),
+          });
+        }
+      }
+
+      alignmentPoints = [
+        { x: 48, y: 72 },
+        { x: 118, y: 112 },
+        { x: 185, y: 148 },
+        { x: 262, y: 215 },
+      ];
+
+      rebuildSurfaceAndSections();
+      zoomToFit();
+      logCommand(`Loaded terrain preset "${preset}" with ${surveyPoints.length} survey points.`);
+    }
+
+    // =========================================================================
+    // BOWYER-WATSON DELAUNAY TIN & ELEVATION INTERPOLATION
+    // =========================================================================
+    function computeDelaunayTIN(points, maxEdgeLen) {
+      if (!points || points.length < 3) return [];
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const p of points) {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      }
+
+      const dx = Math.max(10, maxX - minX);
+      const dy = Math.max(10, maxY - minY);
+      const deltaMax = Math.max(dx, dy) * 10;
+      const midX = (minX + maxX) / 2;
+      const midY = (minY + maxY) / 2;
+
+      const p1 = { x: midX - 20 * deltaMax, y: midY - deltaMax, z: 0, superPt: true };
+      const p2 = { x: midX, y: midY + 20 * deltaMax, z: 0, superPt: true };
+      const p3 = { x: midX + 20 * deltaMax, y: midY - deltaMax, z: 0, superPt: true };
+
+      let triangles = [{ a: p1, b: p2, c: p3 }];
+
+      function circumcircle(tri) {
+        const ax = tri.a.x, ay = tri.a.y;
+        const bx = tri.b.x, by = tri.b.y;
+        const cx = tri.c.x, cy = tri.c.y;
+        const d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+        if (Math.abs(d) < 1e-10) return { x: 0, y: 0, r2: Infinity };
+        const aSq = ax * ax + ay * ay;
+        const bSq = bx * bx + by * by;
+        const cSq = cx * cx + cy * cy;
+        const ux = (aSq * (by - cy) + bSq * (cy - ay) + cSq * (ay - by)) / d;
+        const uy = (aSq * (cx - bx) + bSq * (ax - cx) + cSq * (bx - ax)) / d;
+        const r2 = (ax - ux) ** 2 + (ay - uy) ** 2;
+        return { x: ux, y: uy, r2 };
+      }
+
+      for (const pt of points) {
+        const badTriangles = [];
+        const polygon = [];
+
+        for (const tri of triangles) {
+          const cc = circumcircle(tri);
+          const dist2 = (pt.x - cc.x) ** 2 + (pt.y - cc.y) ** 2;
+          if (dist2 <= cc.r2) {
+            badTriangles.push(tri);
+          }
+        }
+
+        const edges = [];
+        for (const tri of badTriangles) {
+          edges.push([tri.a, tri.b], [tri.b, tri.c], [tri.c, tri.a]);
+        }
+
+        for (let i = 0; i < edges.length; i++) {
+          let shared = false;
+          for (let j = 0; j < edges.length; j++) {
+            if (i === j) continue;
+            const e1 = edges[i], e2 = edges[j];
+            if ((e1[0] === e2[0] && e1[1] === e2[1]) || (e1[0] === e2[1] && e1[1] === e2[0])) {
+              shared = true;
+              break;
+            }
+          }
+          if (!shared) polygon.push(edges[i]);
+        }
+
+        triangles = triangles.filter(t => !badTriangles.includes(t));
+        for (const edge of polygon) {
+          triangles.push({ a: edge[0], b: edge[1], c: pt });
+        }
+      }
+
+      const maxEdge2 = maxEdgeLen * maxEdgeLen;
+      return triangles.filter(tri => {
+        if (tri.a.superPt || tri.b.superPt || tri.c.superPt) return false;
+        const e1 = (tri.a.x - tri.b.x) ** 2 + (tri.a.y - tri.b.y) ** 2;
+        const e2 = (tri.b.x - tri.c.x) ** 2 + (tri.b.y - tri.c.y) ** 2;
+        const e3 = (tri.c.x - tri.a.x) ** 2 + (tri.c.y - tri.a.y) ** 2;
+        return e1 <= maxEdge2 && e2 <= maxEdge2 && e3 <= maxEdge2;
+      });
+    }
+
+    function interpolateElevation(x, y) {
+      for (const tri of tinTriangles) {
+        const { a, b, c } = tri;
+        const denom = (b.y - c.y) * (a.x - c.x) + (c.x - b.x) * (a.y - c.y);
+        if (Math.abs(denom) < 1e-10) continue;
+        const w1 = ((b.y - c.y) * (x - c.x) + (c.x - b.x) * (y - c.y)) / denom;
+        const w2 = ((c.y - a.y) * (x - c.x) + (a.x - c.x) * (y - c.y)) / denom;
+        const w3 = 1 - w1 - w2;
+        if (w1 >= -1e-6 && w2 >= -1e-6 && w3 >= -1e-6) {
+          return w1 * a.z + w2 * b.z + w3 * c.z;
+        }
+      }
+      if (!surveyPoints.length) return null;
+      let weightedSum = 0;
+      let weightTotal = 0;
+      for (const p of surveyPoints) {
+        const d2 = (p.x - x) ** 2 + (p.y - y) ** 2;
+        if (d2 < 1e-6) return p.z;
+        const w = 1 / (d2 * d2);
+        weightedSum += p.z * w;
+        weightTotal += w;
+      }
+      return weightTotal > 0 ? weightedSum / weightTotal : null;
+    }
+
+    // =========================================================================
+    // CONTOUR EXTRACTION & CHAIKIN SMOOTHING
+    // =========================================================================
+    function smoothPolylineChaikin(pts, iterations) {
+      let current = pts;
+      for (let iter = 0; iter < iterations; iter++) {
+        if (current.length < 3) break;
+        const next = [current[0]];
+        for (let i = 0; i < current.length - 1; i++) {
+          const p0 = current[i];
+          const p1 = current[i + 1];
+          next.push({ x: 0.75 * p0.x + 0.25 * p1.x, y: 0.75 * p0.y + 0.25 * p1.y });
+          next.push({ x: 0.25 * p0.x + 0.75 * p1.x, y: 0.25 * p0.y + 0.75 * p1.y });
+        }
+        next.push(current[current.length - 1]);
+        current = next;
+      }
+      return current;
+    }
+
+    function extractContours(triangles, minorInt, majorInt, smoothIter) {
+      if (!triangles.length || minorInt <= 0) return [];
+      let minZ = Infinity, maxZ = -Infinity;
+      for (const t of triangles) {
+        minZ = Math.min(minZ, t.a.z, t.b.z, t.c.z);
+        maxZ = Math.max(maxZ, t.a.z, t.b.z, t.c.z);
+      }
+
+      const startElev = Math.floor(minZ / minorInt) * minorInt;
+      const endElev = Math.ceil(maxZ / minorInt) * minorInt;
+      const polylines = [];
+
+      function interpEdge(p1, p2, elev) {
+        if (Math.abs(p2.z - p1.z) < 1e-9) return { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+        const t = (elev - p1.z) / (p2.z - p1.z);
+        return { x: p1.x + t * (p2.x - p1.x), y: p1.y + t * (p2.y - p1.y) };
+      }
+
+      for (let elev = startElev; elev <= endElev + 1e-6; elev += minorInt) {
+        const roundedElev = Number(elev.toFixed(4));
+        const isMajor = Math.abs(Math.round(roundedElev / majorInt) * majorInt - roundedElev) < 1e-3;
+        const segs = [];
+
+        for (const tri of triangles) {
+          const verts = [tri.a, tri.b, tri.c];
+          const hits = [];
+          for (let i = 0; i < 3; i++) {
+            const u = verts[i];
+            const v = verts[(i + 1) % 3];
+            if ((u.z < roundedElev && v.z >= roundedElev) || (v.z < roundedElev && u.z >= roundedElev)) {
+              hits.push(interpEdge(u, v, roundedElev));
+            }
+          }
+          if (hits.length === 2) {
+            segs.push([hits[0], hits[1]]);
+          }
+        }
+
+        for (const seg of segs) {
+          const pts = smoothPolylineChaikin([seg[0], seg[1]], smoothIter);
+          polylines.push({ elev: roundedElev, isMajor, pts });
+        }
+      }
+
+      return polylines;
+    }
+
+    // =========================================================================
+    // ALIGNMENT SAMPLING, SPECIFIED OFFSETS & SECTIONS
+    // =========================================================================
+    function getAlignmentTotalLength() {
+      let total = 0;
+      for (let i = 0; i < alignmentPoints.length - 1; i++) {
+        const dx = alignmentPoints[i + 1].x - alignmentPoints[i].x;
+        const dy = alignmentPoints[i + 1].y - alignmentPoints[i].y;
+        total += Math.hypot(dx, dy);
+      }
+      return total;
+    }
+
+    function pointAtChainageAndOffset(targetChainage, offsetDist) {
+      if (alignmentPoints.length < 2) return null;
+      let accum = 0;
+      for (let i = 0; i < alignmentPoints.length - 1; i++) {
+        const pA = alignmentPoints[i];
+        const pB = alignmentPoints[i + 1];
+        const segLen = Math.hypot(pB.x - pA.x, pB.y - pA.y);
+        if (segLen < 1e-6) continue;
+        if (targetChainage <= accum + segLen + 1e-6 || i === alignmentPoints.length - 2) {
+          const t = Math.max(0, Math.min(1, (targetChainage - accum) / segLen));
+          const cx = pA.x + t * (pB.x - pA.x);
+          const cy = pA.y + t * (pB.y - pA.y);
+          const tx = (pB.x - pA.x) / segLen;
+          const ty = (pB.y - pA.y) / segLen;
+          // Left normal is (-ty, tx); positive offset goes right (ty, -tx)
+          const nx = ty;
+          const ny = -tx;
+          return {
+            x: cx + nx * offsetDist,
+            y: cy + ny * offsetDist,
+            cx,
+            cy,
+            nx,
+            ny,
+          };
+        }
+        accum += segLen;
+      }
+      return null;
+    }
+
+    function getSpecifiedOffsetsSorted() {
+      const leftRaw = parseOffsetList(document.getElementById('cfg-left-offsets')?.value || '');
+      const rightRaw = parseOffsetList(document.getElementById('cfg-right-offsets')?.value || '');
+      const leftVals = leftRaw.map(v => -Math.abs(v));
+      const rightVals = rightRaw.map(v => Math.abs(v));
+      const combined = Array.from(new Set([...leftVals, 0, ...rightVals])).sort((a, b) => a - b);
+      return combined;
+    }
+
+    function recalculateStationsAndSections() {
+      const totalLen = getAlignmentTotalLength();
+      const badge = document.getElementById('align-length-badge');
+      if (badge) badge.textContent = `Len: ${totalLen.toFixed(1)}m`;
+
+      const offsets = getSpecifiedOffsetsSorted();
+      const stations = [];
+
+      if (alignmentPoints.length >= 2 && totalLen > 0) {
+        const interval = Math.max(0.5, chainageInterval);
+        const chainages = [];
+        for (let ch = 0; ch <= totalLen + 1e-6; ch += interval) {
+          chainages.push(Number(Math.min(totalLen, ch).toFixed(4)));
+        }
+        if (chainages.length === 0 || Math.abs(chainages[chainages.length - 1] - totalLen) > 1e-3) {
+          chainages.push(Number(totalLen.toFixed(4)));
+        }
+
+        for (const ch of chainages) {
+          const clPt = pointAtChainageAndOffset(ch, 0);
+          const clElev = clPt ? interpolateElevation(clPt.x, clPt.y) : null;
+          const offsetSamples = offsets.map(off => {
+            const pt = pointAtChainageAndOffset(ch, off);
+            const rl = pt ? interpolateElevation(pt.x, pt.y) : null;
+            return {
+              offset: off,
+              x: pt ? pt.x : null,
+              y: pt ? pt.y : null,
+              rl: rl !== null && !Number.isNaN(rl) ? Number(rl.toFixed(3)) : null,
+            };
+          });
+
+          stations.push({
+            chainage: ch,
+            clX: clPt ? clPt.x : null,
+            clY: clPt ? clPt.y : null,
+            egl: clElev !== null && !Number.isNaN(clElev) ? Number(clElev.toFixed(3)) : null,
+            offsets: offsetSamples,
+          });
+        }
+      }
+
+      sampledStations = stations;
+
+      // Populate chainage selector
+      const sel = document.getElementById('xsec-chainage-select');
+      if (sel) {
+        sel.innerHTML = '';
+        stations.forEach(st => {
+          const opt = document.createElement('option');
+          opt.value = st.chainage;
+          opt.textContent = `${formatChainage(st.chainage)} (${st.chainage.toFixed(1)}m)`;
+          sel.appendChild(opt);
+        });
+        if (stations.length > 0) {
+          const match = stations.find(s => Math.abs(s.chainage - selectedStationChainage) < 1e-3) || stations[0];
+          selectedStationChainage = match.chainage;
+          sel.value = selectedStationChainage;
+        }
+      }
+
+      drawLSection();
+      drawXSection();
+    }
+
+    function selectChainageStation(ch) {
+      selectedStationChainage = ch;
+      drawXSection();
+      renderCanvas();
+    }
+
+    // =========================================================================
+    // 3-COLUMN OGL CSV EXPORT: Column A = Chainage, Column B = Offset, Column C = Reduced Level
+    // =========================================================================
+    function exportSpecifiedOffsetsOGLCSV() {
+      if (!sampledStations.length) {
+        recalculateStationsAndSections();
+      }
+      if (!sampledStations.length) {
+        showToast('No alignment stations available to export OGL CSV.');
+        return;
+      }
+
+      const rows = ['Chainage,Offset,Reduced Level'];
+      for (const st of sampledStations) {
+        for (const item of st.offsets) {
+          const rlStr = item.rl !== null ? item.rl.toFixed(3) : '';
+          rows.push(`${st.chainage.toFixed(2)},${item.offset.toFixed(2)},${rlStr}`);
+        }
+      }
+
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `OGL_Specified_Offsets_Int_${chainageInterval}m.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      logCommand(`Exported OGL CSV (Chainage, Offset, Reduced Level) for ${sampledStations.length} stations.`);
+      showToast('Exported OGL CSV (Chainage, Offset, Reduced Level).');
+    }
+
+    function exportSurveyCSV() {
+      if (!surveyPoints.length) {
+        showToast('No survey points to export.');
+        return;
+      }
+      const rows = ['PointID,Easting_X,Northing_Y,Elevation_Z'];
+      surveyPoints.forEach(p => rows.push(`${p.id},${p.x},${p.y},${p.z}`));
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CivilDTM_Survey_Points.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported Survey Points CSV.');
+    }
+
+    function exportDXF() {
+      // Convert hex color (#RRGGBB) to nearest standard AutoCAD Color Index (ACI 1..7 / 8 / 30 / 140)
+      function hexToACI(hex) {
+        if (!hex || typeof hex !== 'string' || !hex.startsWith('#') || hex.length < 7) return 7;
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        const palette = [
+          { aci: 1, r: 255, g: 0, b: 0 },     // Red
+          { aci: 2, r: 255, g: 255, b: 0 },   // Yellow
+          { aci: 3, r: 0, g: 255, b: 0 },     // Green
+          { aci: 4, r: 0, g: 255, b: 255 },   // Cyan
+          { aci: 5, r: 0, g: 0, b: 255 },     // Blue
+          { aci: 6, r: 255, g: 0, b: 255 },   // Magenta
+          { aci: 7, r: 255, g: 255, b: 255 }, // White
+          { aci: 8, r: 128, g: 128, b: 128 }, // Grey
+          { aci: 30, r: 255, g: 140, b: 0 },  // Orange / Amber
+          { aci: 140, r: 56, g: 189, b: 248 } // Sky Blue
+        ];
+        let best = 7;
+        let bestDist = Infinity;
+        for (const p of palette) {
+          const d = (r - p.r) ** 2 + (g - p.g) ** 2 + (b - p.b) ** 2;
+          if (d < bestDist) {
+            bestDist = d;
+            best = p.aci;
+          }
+        }
+        return best;
+      }
+
+      const minorHex = document.getElementById('cfg-minor-color')?.value || '#38bdf8';
+      const majorHex = document.getElementById('cfg-major-color')?.value || '#f59e0b';
+      const minorACI = hexToACI(minorHex);
+      const majorACI = hexToACI(majorHex);
+
+      // Layer definitions with distinct AutoCAD ACI colors
+      const layerDefs = [
+        { name: '0', aci: 7 },
+        { name: 'SURVEY_POINTS', aci: 7 },      // White
+        { name: 'SURVEY_POINT_IDS', aci: 4 },   // Cyan
+        { name: 'SURVEY_POINT_ELEVS', aci: 3 }, // Green
+        { name: 'TIN_MESH', aci: 8 },           // Dark Grey
+        { name: 'CONTOUR_MINOR', aci: minorACI },
+        { name: 'CONTOUR_MAJOR', aci: majorACI },
+        { name: 'CONTOUR_LABELS', aci: majorACI },
+        { name: 'ROAD_CENTRELINE', aci: 2 },    // Yellow
+        { name: 'ROAD_OFFSETS', aci: 3 },       // Green
+        { name: 'ROAD_XSEC_LINES', aci: 6 },    // Magenta
+        { name: 'ROAD_CHAINAGES', aci: 4 },     // Cyan
+      ];
+
+      const lines = [
+        '0', 'SECTION',
+        '2', 'HEADER',
+        '9', '$ACADVER', '1', 'AC1009',
+        '9', '$PDMODE', '70', '35',
+        '9', '$PDSIZE', '40', '0.8',
+        '9', '$CECOLOR', '62', '256', // BYLAYER default entity color
+        '0', 'ENDSEC',
+
+        '0', 'SECTION',
+        '2', 'TABLES',
+        '0', 'TABLE',
+        '2', 'LAYER',
+        '70', String(layerDefs.length),
+      ];
+
+      for (const lyr of layerDefs) {
+        lines.push(
+          '0', 'LAYER',
+          '2', lyr.name,
+          '70', '0',
+          '62', String(lyr.aci),
+          '6', 'CONTINUOUS'
+        );
+      }
+
+      lines.push(
+        '0', 'ENDTAB',
+        '0', 'ENDSEC',
+        '0', 'SECTION',
+        '2', 'ENTITIES'
+      );
+
+      // 1. Survey Points (3D POINT + visible cross node + Point ID & Elevation TEXT labels)
+      const ptTick = 0.35;
+      for (const p of surveyPoints) {
+        const px = p.x.toFixed(3);
+        const py = p.y.toFixed(3);
+        const pz = p.z.toFixed(3);
+        lines.push(
+          '0', 'POINT',
+          '8', 'SURVEY_POINTS',
+          '62', '256',
+          '10', px,
+          '20', py,
+          '30', pz,
+          // Cross marker lines at point coordinate so points are always visible regardless of PDMODE
+          '0', 'LINE',
+          '8', 'SURVEY_POINTS',
+          '62', '256',
+          '10', (p.x - ptTick).toFixed(3), '20', py, '30', pz,
+          '11', (p.x + ptTick).toFixed(3), '21', py, '31', pz,
+          '0', 'LINE',
+          '8', 'SURVEY_POINTS',
+          '62', '256',
+          '10', px, '20', (p.y - ptTick).toFixed(3), '30', pz,
+          '11', px, '21', (p.y + ptTick).toFixed(3), '31', pz,
+          // Point ID label
+          '0', 'TEXT',
+          '8', 'SURVEY_POINT_IDS',
+          '62', '256',
+          '10', (p.x + 0.5).toFixed(3),
+          '20', (p.y + 0.3).toFixed(3),
+          '30', pz,
+          '40', '0.75',
+          '1', String(p.id),
+          // Elevation / Z label
+          '0', 'TEXT',
+          '8', 'SURVEY_POINT_ELEVS',
+          '62', '256',
+          '10', (p.x + 0.5).toFixed(3),
+          '20', (p.y - 0.65).toFixed(3),
+          '30', pz,
+          '40', '0.70',
+          '1', p.z.toFixed(2)
+        );
+      }
+
+      // 2. TIN Mesh 3DFACEs
+      for (const t of tinTriangles) {
+        lines.push(
+          '0', '3DFACE',
+          '8', 'TIN_MESH',
+          '62', '256',
+          '10', t.a.x.toFixed(3), '20', t.a.y.toFixed(3), '30', t.a.z.toFixed(3),
+          '11', t.b.x.toFixed(3), '21', t.b.y.toFixed(3), '31', t.b.z.toFixed(3),
+          '12', t.c.x.toFixed(3), '22', t.c.y.toFixed(3), '32', t.c.z.toFixed(3),
+          '13', t.c.x.toFixed(3), '23', t.c.y.toFixed(3), '33', t.c.z.toFixed(3)
+        );
+      }
+
+      // 3. Minor & Major Contours + Major Elevation Labels
+      const labelSpacing = Math.max(1, parseInt(document.getElementById('cfg-label-spacing')?.value, 10) || 6);
+      contourPolylines.forEach((poly, idx) => {
+        const layer = poly.isMajor ? 'CONTOUR_MAJOR' : 'CONTOUR_MINOR';
+        for (let i = 0; i < poly.pts.length - 1; i++) {
+          lines.push(
+            '0', 'LINE',
+            '8', layer,
+            '62', '256',
+            '10', poly.pts[i].x.toFixed(3),
+            '20', poly.pts[i].y.toFixed(3),
+            '30', poly.elev.toFixed(3),
+            '11', poly.pts[i + 1].x.toFixed(3),
+            '21', poly.pts[i + 1].y.toFixed(3),
+            '31', poly.elev.toFixed(3)
+          );
+        }
+        if (poly.isMajor && idx % labelSpacing === 0 && poly.pts.length >= 2) {
+          const mid = poly.pts[Math.floor(poly.pts.length / 2)];
+          lines.push(
+            '0', 'TEXT',
+            '8', 'CONTOUR_LABELS',
+            '62', '256',
+            '10', mid.x.toFixed(3),
+            '20', mid.y.toFixed(3),
+            '30', poly.elev.toFixed(3),
+            '40', '1.4',
+            '1', poly.elev.toFixed(1)
+          );
+        }
+      });
+
+      // 4. Centreline Alignment
+      for (let i = 0; i < alignmentPoints.length - 1; i++) {
+        lines.push(
+          '0', 'LINE',
+          '8', 'ROAD_CENTRELINE',
+          '62', '256',
+          '10', alignmentPoints[i].x.toFixed(3),
+          '20', alignmentPoints[i].y.toFixed(3),
+          '30', '0.000',
+          '11', alignmentPoints[i + 1].x.toFixed(3),
+          '21', alignmentPoints[i + 1].y.toFixed(3),
+          '31', '0.000'
+        );
+      }
+
+      // 5. Specified Left & Right Offset Alignments + Cross-Section Lines & Chainage Marks
+      const totalLen = getAlignmentTotalLength();
+      if (alignmentPoints.length >= 2 && totalLen > 0) {
+        const allOffsets = getSpecifiedOffsetsSorted();
+        const nonZeroOffsets = allOffsets.filter(o => Math.abs(o) > 1e-6);
+        const minOff = allOffsets.length ? allOffsets[0] : 0;
+        const maxOff = allOffsets.length ? allOffsets[allOffsets.length - 1] : 0;
+        const step = Math.max(1, totalLen / 60);
+        for (const off of nonZeroOffsets) {
+          let prevPt = null;
+          for (let ch = 0; ch <= totalLen + 1e-6; ch += step) {
+            const pt = pointAtChainageAndOffset(Math.min(totalLen, ch), off);
+            if (!pt) continue;
+            if (prevPt) {
+              lines.push(
+                '0', 'LINE',
+                '8', 'ROAD_OFFSETS',
+                '62', '256',
+                '10', prevPt.x.toFixed(3), '20', prevPt.y.toFixed(3), '30', '0.000',
+                '11', pt.x.toFixed(3), '21', pt.y.toFixed(3), '31', '0.000'
+              );
+            }
+            prevPt = pt;
+          }
+        }
+
+        // Cross-section lines up to specified left/right offsets & chainage text at each station
+        for (const st of sampledStations) {
+          const leftPt = pointAtChainageAndOffset(st.chainage, minOff);
+          const rightPt = pointAtChainageAndOffset(st.chainage, maxOff);
+          if (leftPt && rightPt && Math.abs(maxOff - minOff) > 1e-6) {
+            lines.push(
+              '0', 'LINE',
+              '8', 'ROAD_XSEC_LINES',
+              '62', '256',
+              '10', leftPt.x.toFixed(3), '20', leftPt.y.toFixed(3), '30', '0.000',
+              '11', rightPt.x.toFixed(3), '21', rightPt.y.toFixed(3), '31', '0.000'
+            );
+          }
+          const lblAnchor = rightPt || pointAtChainageAndOffset(st.chainage, 0);
+          if (lblAnchor) {
+            const angleDeg = (Math.atan2(lblAnchor.ny, lblAnchor.nx) * 180) / Math.PI;
+            lines.push(
+              '0', 'TEXT',
+              '8', 'ROAD_CHAINAGES',
+              '62', '256',
+              '10', (lblAnchor.x + lblAnchor.nx * 1.2).toFixed(3),
+              '20', (lblAnchor.y + lblAnchor.ny * 1.2).toFixed(3),
+              '30', '0.000',
+              '40', '1.4',
+              '50', angleDeg.toFixed(2),
+              '1', formatChainage(st.chainage)
+            );
+          }
+        }
+      }
+
+      lines.push('0', 'ENDSEC', '0', 'EOF');
+      const blob = new Blob([lines.join('\n')], { type: 'application/dxf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CivilDTM_Drawing_Layered.dxf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      logCommand('Exported layer-colored DXF with cross-section lines & chainage marks.');
+      showToast('Exported AutoCAD DXF with layer-wise colors.');
+    }
+
+    // =========================================================================
+    // REBUILD DTM, CONTOURS, SIDEBAR TABLES & SECTIONS
+    // =========================================================================
+    function rebuildSurfaceAndSections() {
+      const minorInt = parseFloat(document.getElementById('cfg-minor-int')?.value) || 1.0;
+      const majorInt = parseFloat(document.getElementById('cfg-major-int')?.value) || 5.0;
+      const maxEdge = parseFloat(document.getElementById('cfg-max-edge')?.value) || 120;
+      const smoothIter = parseInt(document.getElementById('cfg-smooth')?.value, 10) || 0;
+
+      document.getElementById('val-minor-int').textContent = minorInt.toFixed(1);
+      document.getElementById('val-major-int').textContent = majorInt.toFixed(1);
+
+      tinTriangles = computeDelaunayTIN(surveyPoints, maxEdge);
+      contourPolylines = extractContours(tinTriangles, minorInt, majorInt, smoothIter);
+
+      document.getElementById('pt-count').textContent = surveyPoints.length;
+      document.getElementById('tin-count').textContent = tinTriangles.length;
+      document.getElementById('contour-count').textContent = contourPolylines.length;
+      document.getElementById('pi-count').textContent = alignmentPoints.length;
+
+      renderPointsTable();
+      renderPIList();
+      recalculateStationsAndSections();
+      renderCanvas();
+    }
+
+    function renderPointsTable() {
+      const tbody = document.getElementById('points-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      surveyPoints.slice(0, 200).forEach(pt => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[#1a2230]';
+        tr.innerHTML = `
+          <td class="py-1 px-2 text-sky-300">${pt.id}</td>
+          <td class="py-1 px-1.5 text-slate-300">${pt.x.toFixed(1)}</td>
+          <td class="py-1 px-1.5 text-slate-300">${pt.y.toFixed(1)}</td>
+          <td class="py-1 px-2 text-right text-emerald-400">${pt.z.toFixed(2)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderPIList() {
+      const box = document.getElementById('pi-list');
+      if (!box) return;
+      if (!alignmentPoints.length) {
+        box.innerHTML = '<div class="text-slate-500">No PIs defined. Click Draw Alignment or Import/Paste.</div>';
+        return;
+      }
+      box.innerHTML = alignmentPoints.map((p, idx) => `
+        <div class="flex items-center justify-between py-0.5 border-b border-[#1c2536] last:border-b-0">
+          <span class="text-amber-300">PI${idx + 1}</span>
+          <span class="text-slate-300">${p.x.toFixed(1)}, ${p.y.toFixed(1)}</span>
+          <button type="button" class="text-rose-400 hover:text-rose-300 px-1 cursor-pointer" onclick="removePI(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function removePI(idx) {
+      alignmentPoints.splice(idx, 1);
+      rebuildSurfaceAndSections();
+    }
+
+    function clearSurveyPoints() {
+      surveyPoints = [];
+      tinTriangles = [];
+      contourPolylines = [];
+      rebuildSurfaceAndSections();
+      logCommand('Cleared all survey points.');
+    }
+
+    // =========================================================================
+    // IMPORT / PASTE / DRAW ALIGNMENT & SURVEY POINTS
+    // =========================================================================
+    function openImportModal() {
+      const sample = surveyPoints.slice(0, 8).map(p => `${p.id}, ${p.x}, ${p.y}, ${p.z}`).join('\n');
+      const ta = document.getElementById('import-points-text');
+      if (ta && !ta.value.trim()) ta.value = sample;
+      openModal('import-modal');
+    }
+
+    function handlePointsFileUpload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('import-points-text').value = String(reader.result || '');
+      };
+      reader.readAsText(file);
+    }
+
+    function applyImportedPoints() {
+      const raw = document.getElementById('import-points-text')?.value || '';
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      lines.forEach((line, i) => {
+        const parts = line.split(/[,;\t\s]+/).map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 3) {
+          let id = `P${i + 1}`;
+          let x, y, z;
+          if (Number.isNaN(parseFloat(parts[0])) && parts.length >= 4) {
+            id = parts[0];
+            x = parseFloat(parts[1]);
+            y = parseFloat(parts[2]);
+            z = parseFloat(parts[3]);
+          } else {
+            x = parseFloat(parts[0]);
+            y = parseFloat(parts[1]);
+            z = parseFloat(parts[2]);
+          }
+          if (!Number.isNaN(x) && !Number.isNaN(y) && !Number.isNaN(z)) {
+            parsed.push({ id, x, y, z });
+          }
+        }
+      });
+
+      if (!parsed.length) {
+        showToast('No valid points found. Format: ID, X, Y, Z or X, Y, Z');
+        return;
+      }
+      surveyPoints = parsed;
+      closeModal('import-modal');
+      rebuildSurfaceAndSections();
+      zoomToFit();
+      showToast(`Imported ${parsed.length} survey points.`);
+    }
+
+    function openAddPointModal() {
+      openModal('addpoint-modal');
+    }
+
+    function addSingleSurveyPoint() {
+      const id = (document.getElementById('new-pt-id')?.value || 'PT').trim();
+      const x = parseFloat(document.getElementById('new-pt-x')?.value);
+      const y = parseFloat(document.getElementById('new-pt-y')?.value);
+      const z = parseFloat(document.getElementById('new-pt-z')?.value);
+      if ([x, y, z].some(Number.isNaN)) {
+        showToast('Please enter valid numbers for X, Y, and Z.');
+        return;
+      }
+      surveyPoints.push({ id, x, y, z });
+      closeModal('addpoint-modal');
+      rebuildSurfaceAndSections();
+      showToast(`Added point ${id}.`);
+    }
+
+    function toggleDrawAlignment() {
+      isDrawingAlignment = !isDrawingAlignment;
+      const btn = document.getElementById('btn-draw-align');
+      const badge = document.getElementById('draw-mode-badge');
+      if (btn) btn.classList.toggle('active', isDrawingAlignment);
+      if (badge) badge.classList.toggle('hidden', !isDrawingAlignment);
+      if (isDrawingAlignment) {
+        alignmentPoints = [];
+        logCommand('Draw Alignment active: Click on plan canvas to place PIs. Click "Draw Alignment" again to finish.');
+      } else {
+        rebuildSurfaceAndSections();
+        logCommand(`Finished alignment with ${alignmentPoints.length} PIs.`);
+      }
+    }
+
+    function openImportPointsModal() {
+      const ta = document.getElementById('import-points-text');
+      if (ta && !ta.value.trim() && Array.isArray(surveyPoints) && surveyPoints.length) {
+        ta.value = surveyPoints.map(p => `${p.id}, ${p.x}, ${p.y}, ${p.z}`).join('\n');
+      }
+      openModal('import-modal');
+    }
+
+    function openAlignmentModal() {
+      const ta = document.getElementById('import-align-text');
+      if (ta) {
+        ta.value = alignmentPoints.map((p, idx) => `PI${idx + 1}, ${p.x}, ${p.y}`).join('\n');
+      }
+      openModal('alignment-modal');
+    }
+
+    function handleAlignmentFileUpload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('import-align-text').value = String(reader.result || '');
+      };
+      reader.readAsText(file);
+    }
+
+    function applyImportedAlignment() {
+      const raw = document.getElementById('import-align-text')?.value || '';
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const pts = [];
+      for (const line of lines) {
+        const parts = line.split(/[,;\t\s]+/).map(s => s.trim()).filter(Boolean);
+        let x, y;
+        if (parts.length >= 3 && Number.isNaN(parseFloat(parts[0]))) {
+          x = parseFloat(parts[1]);
+          y = parseFloat(parts[2]);
+        } else if (parts.length >= 2) {
+          x = parseFloat(parts[0]);
+          y = parseFloat(parts[1]);
+        }
+        if (!Number.isNaN(x) && !Number.isNaN(y)) {
+          pts.push({ x, y });
+        }
+      }
+
+      if (pts.length < 2) {
+        showToast('Enter at least 2 alignment PI coordinates (X, Y).');
+        return;
+      }
+      alignmentPoints = pts;
+      closeModal('alignment-modal');
+      rebuildSurfaceAndSections();
+      showToast(`Applied alignment with ${pts.length} PIs.`);
+    }
+
+    // =========================================================================
+    // COORDINATE TRANSFORMS & PLAN CANVAS RENDERING
+    // =========================================================================
+    function worldToScreen(wx, wy, canvasHeight) {
+      return {
+        sx: wx * viewScale + viewOffsetX,
+        sy: canvasHeight - (wy * viewScale + viewOffsetY),
+      };
+    }
+
+    function screenToWorld(sx, sy, canvasHeight) {
+      return {
+        wx: (sx - viewOffsetX) / viewScale,
+        wy: (canvasHeight - sy - viewOffsetY) / viewScale,
+      };
+    }
+
+    function zoomToFit() {
+      const canvas = document.getElementById('cad-canvas');
+      if (!canvas || !surveyPoints.length) return;
+      const w = canvas.clientWidth || 800;
+      const h = canvas.clientHeight || 500;
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const p of surveyPoints) {
+        if (p.x < minX) minX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y > maxY) maxY = p.y;
+      }
+
+      const spanX = Math.max(20, maxX - minX);
+      const spanY = Math.max(20, maxY - minY);
+      const pad = 70;
+      viewScale = Math.max(0.2, Math.min((w - pad * 2) / spanX, (h - pad * 2) / spanY));
+      viewOffsetX = (w - spanX * viewScale) / 2 - minX * viewScale;
+      viewOffsetY = (h - spanY * viewScale) / 2 - minY * viewScale;
+      renderCanvas();
+    }
+
+    function resizeCanvas() {
+      const canvas = document.getElementById('cad-canvas');
+      if (!canvas || !canvas.parentElement) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(200, Math.floor(rect.width));
+      const h = Math.max(200, Math.floor(rect.height));
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ['lsection-canvas', 'xsection-canvas'].forEach(id => {
+        const c = document.getElementById(id);
+        if (!c || !c.parentElement) return;
+        const r = c.parentElement.getBoundingClientRect();
+        const cw = Math.max(160, Math.floor(r.width));
+        const ch = Math.max(120, Math.floor(r.height));
+        c.width = Math.floor(cw * dpr);
+        c.height = Math.floor(ch * dpr);
+        const cctx = c.getContext('2d');
+        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+
+      renderCanvas();
+      drawLSection();
+      drawXSection();
+    }
+
+    function renderCanvas() {
+      const canvas = document.getElementById('cad-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.clientWidth || 800;
+      const h = canvas.clientHeight || 500;
+      ctx.clearRect(0, 0, w, h);
+
+      const showTin = document.getElementById('chk-show-tin')?.checked;
+      const showContours = document.getElementById('chk-show-contours')?.checked;
+      const showOffsets = document.getElementById('chk-show-offsets')?.checked;
+      const showXSecLines = document.getElementById('chk-show-xsec-lines')?.checked;
+      const showPts = document.getElementById('chk-show-pts')?.checked;
+      const minorColor = document.getElementById('cfg-minor-color')?.value || '#38bdf8';
+      const majorColor = document.getElementById('cfg-major-color')?.value || '#f59e0b';
+      const labelSpacing = Math.max(1, parseInt(document.getElementById('cfg-label-spacing')?.value, 10) || 6);
+
+      // 1. TIN Mesh
+      if (showTin && tinTriangles.length) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        for (const t of tinTriangles) {
+          const sa = worldToScreen(t.a.x, t.a.y, h);
+          const sb = worldToScreen(t.b.x, t.b.y, h);
+          const sc = worldToScreen(t.c.x, t.c.y, h);
+          ctx.moveTo(sa.sx, sa.sy);
+          ctx.lineTo(sb.sx, sb.sy);
+          ctx.lineTo(sc.sx, sc.sy);
+          ctx.closePath();
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2. Contours & Elevation Labels
+      if (showContours && contourPolylines.length) {
+        ctx.save();
+        ctx.font = '10px "JetBrains Mono", monospace';
+        contourPolylines.forEach((poly, idx) => {
+          if (poly.pts.length < 2) return;
+          ctx.strokeStyle = poly.isMajor ? majorColor : minorColor;
+          ctx.lineWidth = poly.isMajor ? 1.8 : 0.9;
+          ctx.beginPath();
+          poly.pts.forEach((pt, i) => {
+            const s = worldToScreen(pt.x, pt.y, h);
+            if (i === 0) ctx.moveTo(s.sx, s.sy);
+            else ctx.lineTo(s.sx, s.sy);
+          });
+          ctx.stroke();
+
+          if (poly.isMajor && idx % labelSpacing === 0) {
+            const mid = poly.pts[Math.floor(poly.pts.length / 2)];
+            const sm = worldToScreen(mid.x, mid.y, h);
+            const label = poly.elev.toFixed(1);
+            const tw = ctx.measureText(label).width;
+            ctx.fillStyle = 'rgba(15, 20, 28, 0.85)';
+            ctx.fillRect(sm.sx - tw / 2 - 2, sm.sy - 6, tw + 4, 12);
+            ctx.fillStyle = majorColor;
+            ctx.fillText(label, sm.sx - tw / 2, sm.sy + 3);
+          }
+        });
+        ctx.restore();
+      }
+
+      // 3. Specified Left & Right Offset Alignments
+      const totalLen = getAlignmentTotalLength();
+      if (showOffsets && alignmentPoints.length >= 2 && totalLen > 0) {
+        const offsets = getSpecifiedOffsetsSorted().filter(o => Math.abs(o) > 1e-6);
+        const step = Math.max(1, totalLen / 80);
+        ctx.save();
+        ctx.strokeStyle = '#34d399';
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.3;
+        for (const off of offsets) {
+          ctx.beginPath();
+          let started = false;
+          for (let ch = 0; ch <= totalLen + 1e-6; ch += step) {
+            const pt = pointAtChainageAndOffset(Math.min(totalLen, ch), off);
+            if (!pt) continue;
+            const s = worldToScreen(pt.x, pt.y, h);
+            if (!started) {
+              ctx.moveTo(s.sx, s.sy);
+              started = true;
+            } else {
+              ctx.lineTo(s.sx, s.sy);
+            }
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 4. Centreline Alignment, Cross-Section Lines (up to specified offsets) & Chainage Marks
+      if (alignmentPoints.length >= 2) {
+        ctx.save();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        alignmentPoints.forEach((p, i) => {
+          const s = worldToScreen(p.x, p.y, h);
+          if (i === 0) ctx.moveTo(s.sx, s.sy);
+          else ctx.lineTo(s.sx, s.sy);
+        });
+        ctx.stroke();
+
+        const allOffsets = getSpecifiedOffsetsSorted();
+        const minOff = allOffsets.length ? allOffsets[0] : 0;
+        const maxOff = allOffsets.length ? allOffsets[allOffsets.length - 1] : 0;
+
+        // Draw cross-section lines up to specified offsets and rotated chainage marks at every station
+        ctx.font = '10px "JetBrains Mono", monospace';
+        for (const st of sampledStations) {
+          if (st.clX === null || st.clY === null) continue;
+          const isSel = Math.abs(st.chainage - selectedStationChainage) < 1e-3;
+          const leftPt = pointAtChainageAndOffset(st.chainage, minOff);
+          const rightPt = pointAtChainageAndOffset(st.chainage, maxOff);
+          const clPt = pointAtChainageAndOffset(st.chainage, 0);
+
+          // Cross-section line across alignment up to outermost specified left & right offsets
+          if (showXSecLines && leftPt && rightPt) {
+            const sL = worldToScreen(leftPt.x, leftPt.y, h);
+            const sR = worldToScreen(rightPt.x, rightPt.y, h);
+            ctx.save();
+            ctx.strokeStyle = isSel ? '#38bdf8' : 'rgba(244, 114, 182, 0.85)';
+            ctx.lineWidth = isSel ? 2.0 : 1.25;
+            ctx.beginPath();
+            ctx.moveTo(sL.sx, sL.sy);
+            ctx.lineTo(sR.sx, sR.sy);
+            ctx.stroke();
+
+            // Small perpendicular end ticks at left & right offset extremes
+            ctx.fillStyle = isSel ? '#38bdf8' : '#f472b6';
+            ctx.beginPath();
+            ctx.arc(sL.sx, sL.sy, 2.2, 0, Math.PI * 2);
+            ctx.arc(sR.sx, sR.sy, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Chainage mark aligned along the cross-section line outside the right offset
+            if (clPt) {
+              const sBase = worldToScreen(rightPt.x, rightPt.y, h);
+              const sDirStart = worldToScreen(clPt.x, clPt.y, h);
+              const sDirEnd = worldToScreen(clPt.x + clPt.nx * 10, clPt.y + clPt.ny * 10, h);
+              let angle = Math.atan2(sDirEnd.sy - sDirStart.sy, sDirEnd.sx - sDirStart.sx);
+              // Keep label upright and readable
+              if (angle > Math.PI / 2 || angle < -Math.PI / 2) {
+                angle += Math.PI;
+              }
+              const chLabel = formatChainage(st.chainage);
+              ctx.save();
+              ctx.translate(sBase.sx, sBase.sy);
+              ctx.rotate(angle);
+              const tw = ctx.measureText(chLabel).width;
+              ctx.fillStyle = isSel ? 'rgba(2, 132, 199, 0.92)' : 'rgba(15, 20, 28, 0.85)';
+              ctx.fillRect(6, -7, tw + 6, 13);
+              ctx.fillStyle = isSel ? '#ffffff' : '#67e8f9';
+              ctx.fillText(chLabel, 9, 3);
+              ctx.restore();
+            }
+          }
+
+          // Centreline station dot
+          const s = worldToScreen(st.clX, st.clY, h);
+          ctx.fillStyle = isSel ? '#38bdf8' : '#fbbf24';
+          ctx.beginPath();
+          ctx.arc(s.sx, s.sy, isSel ? 4.5 : 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 5. Survey Points
+      if (showPts && surveyPoints.length) {
+        ctx.save();
+        ctx.fillStyle = '#e2e8f0';
+        for (const p of surveyPoints) {
+          const s = worldToScreen(p.x, p.y, h);
+          ctx.fillRect(s.sx - 2, s.sy - 2, 4, 4);
+        }
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // L-SECTION & CROSS-SECTION CANVAS DRAWING
+    // =========================================================================
+    function drawLSection() {
+      const canvas = document.getElementById('lsection-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.clientWidth || 400;
+      const h = canvas.clientHeight || 180;
+      ctx.clearRect(0, 0, w, h);
+
+      const valid = sampledStations.filter(s => s.egl !== null);
+      const minEl = document.getElementById('lsec-min-egl');
+      const maxEl = document.getElementById('lsec-max-egl');
+
+      if (!valid.length) {
+        if (minEl) minEl.textContent = '-';
+        if (maxEl) maxEl.textContent = '-';
+        ctx.fillStyle = '#64748b';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText('Draw or import an alignment across the TIN surface to view L-Section.', 14, h / 2);
+        return;
+      }
+
+      let minZ = Infinity, maxZ = -Infinity;
+      for (const s of valid) {
+        if (s.egl < minZ) minZ = s.egl;
+        if (s.egl > maxZ) maxZ = s.egl;
+      }
+      if (minEl) minEl.textContent = minZ.toFixed(2) + 'm';
+      if (maxEl) maxEl.textContent = maxZ.toFixed(2) + 'm';
+
+      const padL = 48, padR = 16, padT = 16, padB = 26;
+      const plotW = Math.max(40, w - padL - padR);
+      const plotH = Math.max(40, h - padT - padB);
+      const maxCh = Math.max(1, valid[valid.length - 1].chainage);
+      const zSpan = Math.max(1, maxZ - minZ);
+      const zLow = minZ - zSpan * 0.1;
+      const zHigh = maxZ + zSpan * 0.1;
+
+      const toX = ch => padL + (ch / maxCh) * plotW;
+      const toY = z => padT + plotH - ((z - zLow) / (zHigh - zLow)) * plotH;
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (i / 4) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+
+        const val = zHigh - (i / 4) * (zHigh - zLow);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText(val.toFixed(1), 4, y + 3);
+      }
+
+      // EGL Polyline
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      valid.forEach((st, idx) => {
+        const px = toX(st.chainage);
+        const py = toY(st.egl);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Station Markers & Selected Highlight
+      for (const st of valid) {
+        const px = toX(st.chainage);
+        const py = toY(st.egl);
+        const isSel = Math.abs(st.chainage - selectedStationChainage) < 1e-3;
+        ctx.fillStyle = isSel ? '#f59e0b' : '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(px, py, isSel ? 4.5 : 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText(`0+000.00`, padL, h - 6);
+      ctx.fillText(`${formatChainage(maxCh)}`, Math.max(padL + 60, w - padR - 65), h - 6);
+    }
+
+    function drawXSection() {
+      const canvas = document.getElementById('xsection-canvas');
+      const summary = document.getElementById('xsec-offset-summary');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.clientWidth || 400;
+      const h = canvas.clientHeight || 160;
+      ctx.clearRect(0, 0, w, h);
+
+      const st = sampledStations.find(s => Math.abs(s.chainage - selectedStationChainage) < 1e-3) || sampledStations[0];
+      if (!st) {
+        if (summary) summary.textContent = '';
+        ctx.fillStyle = '#64748b';
+        ctx.font = '12px Inter, sans-serif';
+        ctx.fillText('No cross-section station selected.', 14, h / 2);
+        return;
+      }
+
+      const pts = st.offsets.filter(o => o.rl !== null);
+      if (summary) {
+        summary.innerHTML = st.offsets
+          .map(o => `<span class="px-1.5 py-0.5 rounded bg-[#0d121a] border border-[#242f42]">${o.offset === 0 ? 'CL(0)' : o.offset.toFixed(1) + 'm'}: <strong class="text-emerald-400">${o.rl !== null ? o.rl.toFixed(2) : '-'}</strong></span>`)
+          .join('');
+      }
+
+      if (!pts.length) return;
+
+      let minOff = Infinity, maxOff = -Infinity, minZ = Infinity, maxZ = -Infinity;
+      for (const p of pts) {
+        if (p.offset < minOff) minOff = p.offset;
+        if (p.offset > maxOff) maxOff = p.offset;
+        if (p.rl < minZ) minZ = p.rl;
+        if (p.rl > maxZ) maxZ = p.rl;
+      }
+      if (Math.abs(maxOff - minOff) < 1e-3) { minOff -= 5; maxOff += 5; }
+      const zSpan = Math.max(0.5, maxZ - minZ);
+      minZ -= zSpan * 0.15;
+      maxZ += zSpan * 0.15;
+
+      const padL = 44, padR = 16, padT = 14, padB = 22;
+      const plotW = Math.max(40, w - padL - padR);
+      const plotH = Math.max(30, h - padT - padB);
+
+      const toX = off => padL + ((off - minOff) / (maxOff - minOff)) * plotW;
+      const toY = z => padT + plotH - ((z - minZ) / (maxZ - minZ)) * plotH;
+
+      // Zero offset line
+      if (minOff <= 0 && maxOff >= 0) {
+        const zx = toX(0);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(zx, padT);
+        ctx.lineTo(zx, h - padB);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // OGL Line
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const px = toX(p.offset);
+        const py = toY(p.rl);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Sample markers
+      ctx.fillStyle = '#fbbf24';
+      for (const p of pts) {
+        const px = toX(p.offset);
+        const py = toY(p.rl);
+        ctx.beginPath();
+        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillText(`${minOff.toFixed(1)}m`, padL, h - 5);
+      ctx.fillText(`${maxOff.toFixed(1)}m`, Math.max(padL + 40, w - padR - 36), h - 5);
+    }
+
+    // =========================================================================
+    // CANVAS INTERACTION (PAN, ZOOM, DRAW ALIGNMENT, CURSOR TELEMETRY)
+    // =========================================================================
+    function attachCanvasEvents() {
+      const canvas = document.getElementById('cad-canvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('mousedown', e => {
+        if (e.button !== 0) return;
+        isPanning = true;
+        mouseMovedDuringDrag = false;
+        panStartX = e.clientX;
+        panStartY = e.clientY;
+        panOriginX = viewOffsetX;
+        panOriginY = viewOffsetY;
+      });
+
+      window.addEventListener('mousemove', e => {
+        const rect = canvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        const h = canvas.clientHeight || 500;
+
+        if (sx >= 0 && sx <= rect.width && sy >= 0 && sy <= rect.height) {
+          const wPt = screenToWorld(sx, sy, h);
+          const z = interpolateElevation(wPt.wx, wPt.wy);
+          document.getElementById('hud-x').textContent = wPt.wx.toFixed(2);
+          document.getElementById('hud-y').textContent = wPt.wy.toFixed(2);
+          document.getElementById('hud-z').textContent = z !== null && !Number.isNaN(z) ? z.toFixed(2) + 'm' : '-';
+        }
+
+        if (isPanning) {
+          const dx = e.clientX - panStartX;
+          const dy = e.clientY - panStartY;
+          if (Math.hypot(dx, dy) > 4) mouseMovedDuringDrag = true;
+          viewOffsetX = panOriginX + dx;
+          viewOffsetY = panOriginY - dy;
+          renderCanvas();
+        }
+      });
+
+      window.addEventListener('mouseup', e => {
+        if (!isPanning) return;
+        isPanning = false;
+        if (isDrawingAlignment && !mouseMovedDuringDrag) {
+          const rect = canvas.getBoundingClientRect();
+          const sx = e.clientX - rect.left;
+          const sy = e.clientY - rect.top;
+          if (sx >= 0 && sx <= rect.width && sy >= 0 && sy <= rect.height) {
+            const wPt = screenToWorld(sx, sy, canvas.clientHeight || 500);
+            alignmentPoints.push({ x: Number(wPt.wx.toFixed(2)), y: Number(wPt.wy.toFixed(2)) });
+            recalculateStationsAndSections();
+            renderCanvas();
+            renderPIList();
+            document.getElementById('pi-count').textContent = alignmentPoints.length;
+            logCommand(`Added PI${alignmentPoints.length} at (${wPt.wx.toFixed(2)}, ${wPt.wy.toFixed(2)}).`);
+          }
+        }
+      });
+
+      canvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        const h = canvas.clientHeight || 500;
+        const before = screenToWorld(sx, sy, h);
+        const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+        viewScale = Math.max(0.15, Math.min(25, viewScale * factor));
+        viewOffsetX = sx - before.wx * viewScale;
+        viewOffsetY = (h - sy) - before.wy * viewScale;
+        renderCanvas();
+      }, { passive: false });
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    let _civilDtmBooted = false;
+    function bootCivilDTM() {
+      if (_civilDtmBooted) return;
+      _civilDtmBooted = true;
+      try {
+        attachCanvasEvents();
+        resizeCanvas();
+        loadPresetTerrain('highway');
+        logCommand('CivilDTM Pro ready.');
+      } catch (err) {
+        console.error('CivilDTM boot error:', err);
+        showToast('Error initializing CivilDTM Pro. See console.');
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootCivilDTM);
+    } else {
+      bootCivilDTM();
+    }
+    window.addEventListener('load', bootCivilDTM);
+  </script>
+
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-logo-box"><img src="logo.svg" alt="Unique Consultancy"></div>
+        <h3>UNIQUE CONSULTANCY</h3>
+        <p>Precision Surveying, Engineering Drawing, Earth Work Estimation, and Construction Billing across India.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="earth-work.html">Earth Work Portal</a></li>
+          <li><a href="contoor.html">Contour &amp; DTM Portal</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="surveying.html">Surveying</a></li>
+          <li><a href="engineering-drawing.html">Engineering Drawing</a></li>
+          <li><a href="earth-work.html">Earth Work</a></li>
+          <li><a href="contoor.html">Contour &amp; DTM (Contoor)</a></li>
+          <li><a href="billing.html">Billing &amp; QS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Unique Consultancy. All Rights Reserved.</p>
+    </div>
+  </footer>
+<script>
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    const key = e.key.toLowerCase();
+    const ctrlOrCmd = e.ctrlKey || e.metaKey;
+
+    if (
+      (ctrlOrCmd && ["s", "u"].includes(key)) ||
+      e.key === "F12" ||
+      (ctrlOrCmd && e.shiftKey && ["i", "j", "c"].includes(key))
+    ) {
+      e.preventDefault();
+    }
+  });
+</script>
+</body>
+</html>

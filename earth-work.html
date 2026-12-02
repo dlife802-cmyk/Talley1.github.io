@@ -33,6 +33,7 @@
             <a href="surveying.html" class="">Surveying</a>
             <a href="engineering-drawing.html" class="">Engineering Drawing</a>
             <a href="earth-work.html" class="active-sub">Earth Work</a>
+            <a href="contoor.html" class="">Contour &amp; DTM (Contoor)</a>
             <a href="billing.html" class="">Billing &amp; QS</a>
           </div>
         </div>
@@ -391,41 +392,67 @@
     </div>
   </div>
 
-  <!-- Apply CS Template (Chainage-wise Shift Center & Design Level Popup) Modal -->
+  <!-- Apply CS Template (Range Assignment, Excel Paste & Individual Chainage Template) Modal -->
   <div id="applyCsTemplateModal" class="modal-overlay hidden">
-    <div class="auth-card" style="max-width:700px; text-align:left;">
+    <div class="auth-card" style="max-width:860px; text-align:left;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <h2 style="margin:0;">Apply CS Template</h2>
         <button type="button" class="btn btn-sm btn-outline-dark" onclick="closeApplyCsTemplateModal()">Close</button>
       </div>
-      <p style="margin-bottom:12px;">Select a saved template and set chainage-wise <strong>Shift Center</strong> (+right, -left, 0 = centre) and <strong>Design Level (Centre RL)</strong> across all OGL chainages.</p>
+      <p style="margin-bottom:10px;">Assign a CS Template across a <strong>Chainage Range</strong>, paste <strong>Design Levels from Excel</strong>, or change the <strong>CS Template</strong> individually per chainage.</p>
+
       <form class="auth-form" onsubmit="confirmApplyCsTemplate(event)">
-        <div class="input-group" style="margin-bottom:8px;">
-          <label>Select CS Template</label>
-          <select id="applyTplSelect" onchange="onSelectApplyCsTemplate(this.value)" required style="font-weight:600;"></select>
-        </div>
-        <div class="input-group" style="margin-bottom:10px;">
-          <label>Selected Template Summary</label>
-          <input type="text" id="applyTplSummary" readonly style="background:#f8fafc; font-size:12px; color:#334155;">
-        </div>
-
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:#f8fafc; padding:8px 10px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:10px;">
-          <span style="font-size:11.5px; font-weight:700; color:#0f233c;">Quick Fill All Chainages:</span>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <input type="number" id="csQuickFillShift" step="0.001" placeholder="Shift (m)" style="width:105px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px;">
-            <button type="button" class="btn btn-sm btn-purple" onclick="fillAllChainageShift()">Set All Shift</button>
-            <input type="number" id="csQuickFillRL" step="0.001" placeholder="RL (m)" style="width:105px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px;">
-            <button type="button" class="btn btn-sm btn-navy" onclick="fillAllChainageDesignRL()">Set All RL</button>
-            <button type="button" class="btn btn-sm btn-outline-dark" onclick="matchAllChainageToOGL()">Match OGL</button>
+        <!-- Step 1: Apply CS Template by Chainage Range -->
+        <div style="background:#f8fafc; padding:10px 12px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:10px;">
+          <div style="font-size:12px; font-weight:700; color:#0f233c; margin-bottom:6px;">1. Apply CS Template by Chainage Range</div>
+          <div style="display:grid; grid-template-columns: 2fr 1fr 1fr auto; gap:8px; align-items:end;">
+            <div class="input-group" style="margin:0;">
+              <label style="font-size:11.5px;">CS Template</label>
+              <select id="applyTplSelect" onchange="onSelectApplyCsTemplate(this.value)" style="font-weight:600;"></select>
+            </div>
+            <div class="input-group" style="margin:0;">
+              <label style="font-size:11.5px;">From Chainage (m)</label>
+              <input type="number" id="applyFromChainage" step="0.001" placeholder="From">
+            </div>
+            <div class="input-group" style="margin:0;">
+              <label style="font-size:11.5px;">To Chainage (m)</label>
+              <input type="number" id="applyToChainage" step="0.001" placeholder="To">
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm btn-purple" onclick="applyTemplateToChainageRange()">Apply Range</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" onclick="setFullChainageRangeInputs()" title="Fill min to max OGL chainage">Full Range</button>
+            </div>
           </div>
+          <input type="text" id="applyTplSummary" readonly style="margin-top:8px; width:100%; background:#ffffff; font-size:11.5px; color:#334155; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px;">
         </div>
 
+        <!-- Step 2: Paste Design Levels from Excel + Quick Fill -->
+        <div style="background:#f8fafc; padding:10px 12px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:700; color:#0f233c;">2. Paste Design Levels from Excel / Quick Fill</span>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <input type="number" id="csQuickFillShift" step="0.001" placeholder="Shift (m)" style="width:92px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px;">
+              <button type="button" class="btn btn-sm btn-purple" onclick="fillAllChainageShift()">Set All Shift</button>
+              <input type="number" id="csQuickFillRL" step="0.001" placeholder="RL (m)" style="width:92px; padding:4px 7px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px;">
+              <button type="button" class="btn btn-sm btn-navy" onclick="fillAllChainageDesignRL()">Set All RL</button>
+              <button type="button" class="btn btn-sm btn-outline-dark" onclick="matchAllChainageToOGL()">Match OGL</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <textarea id="excelDesignPasteBox" rows="2" placeholder="Paste from Excel here (Ctrl+V): either [Chainage | Design Level], [Chainage | Shift | Design Level], or a single column of [Design Levels] in row order..." style="flex:1; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:11.5px; font-family:monospace; resize:vertical;"></textarea>
+            <button type="button" class="btn btn-sm btn-navy" onclick="applyExcelPastedDesignLevels()">Apply Pasted Levels</button>
+          </div>
+          <div id="excelPasteStatus" style="font-size:11px; color:#065f46; font-weight:600; margin-top:4px;"></div>
+        </div>
+
+        <!-- Step 3: Chainage-wise Schedule (Individual CS Template, Shift & Design Level) -->
         <div class="table-responsive" style="max-height:270px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:8px;">
           <table class="ew-table" style="margin:0;">
             <thead>
               <tr>
                 <th>Sl</th>
                 <th>Chainage (m)</th>
+                <th>CS Template (Individual)</th>
                 <th>Shift Center (m) <small style="font-weight:500;">(+R/-L)</small></th>
                 <th>OGL at Shift CL (m)</th>
                 <th>Design Level — Centre RL (m)</th>
@@ -437,7 +464,7 @@
 
         <div style="display:flex; gap:10px; margin-top:14px;">
           <button type="button" class="btn btn-outline-dark btn-full" onclick="closeApplyCsTemplateModal()">Cancel</button>
-          <button type="submit" class="btn btn-amber btn-full">Apply to All OGL Chainages</button>
+          <button type="submit" class="btn btn-amber btn-full">Generate &amp; Apply Cross Sections</button>
         </div>
       </form>
     </div>
@@ -719,6 +746,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="earth-work.html">Earth Work Portal</a></li>
+          <li><a href="contoor.html">Contour &amp; DTM Portal</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
       </div>
@@ -728,6 +756,7 @@
           <li><a href="surveying.html">Surveying</a></li>
           <li><a href="engineering-drawing.html">Engineering Drawing</a></li>
           <li><a href="earth-work.html">Earth Work</a></li>
+          <li><a href="contoor.html">Contour &amp; DTM (Contoor)</a></li>
           <li><a href="billing.html">Billing &amp; QS</a></li>
         </ul>
       </div>
@@ -3370,6 +3399,8 @@ function saveCsTemplateConfig(e) {
   showToast('CS Template "' + activeCsTemplate.name + '" saved! (' + savedCsTemplates.length + ' template' + (savedCsTemplates.length > 1 ? 's' : '') + ' available)');
 }
 
+let chainageTemplateAssignments = {}; // { [chainageStr]: templateId }
+
 function getOglCenterElevForChainage(ch, shiftX) {
   const pts = data1 && data1[ch];
   if (!pts || !pts.length) return null;
@@ -3388,30 +3419,210 @@ function updateChainageRowOglPreview(ch, shiftVal) {
   cell.innerText = oglRef !== null ? oglRef.toFixed(3) : '--';
 }
 
+function buildRowTemplateOptionsHtml(selectedTplId) {
+  return savedCsTemplates.map(t => {
+    const sel = t.id === selectedTplId ? ' selected' : '';
+    return '<option value="' + escapeHtmlAttr(t.id) + '"' + sel + '>' + escapeHtmlAttr(t.name) + '</option>';
+  }).join('');
+}
+
 function renderCsChainageRlTable() {
   const chainages = Object.keys(data1 || {}).sort((a, b) => parseFloat(a) - parseFloat(b));
   const tbody = document.getElementById('csChainageRlBody');
   if (!tbody) return;
   tbody.innerHTML = "";
 
+  const defaultTplId = (activeCsTemplate && activeCsTemplate.id) || (savedCsTemplates[0] && savedCsTemplates[0].id);
+
   chainages.forEach((ch, idx) => {
-    const savedShift = activeCsTemplate.chainageShifts && activeCsTemplate.chainageShifts[ch] !== undefined
-      ? Number(activeCsTemplate.chainageShifts[ch])
-      : (typeof activeCsTemplate.shiftCenter === "number" ? Number(activeCsTemplate.shiftCenter) : 0);
+    const assignedTplId = (chainageTemplateAssignments[ch] && savedCsTemplates.some(t => t.id === chainageTemplateAssignments[ch]))
+      ? chainageTemplateAssignments[ch]
+      : defaultTplId;
+    chainageTemplateAssignments[ch] = assignedTplId;
+
+    const rowTpl = savedCsTemplates.find(t => t.id === assignedTplId) || activeCsTemplate;
+    const savedShift = rowTpl.chainageShifts && rowTpl.chainageShifts[ch] !== undefined
+      ? Number(rowTpl.chainageShifts[ch])
+      : (activeCsTemplate.chainageShifts && activeCsTemplate.chainageShifts[ch] !== undefined
+        ? Number(activeCsTemplate.chainageShifts[ch])
+        : (typeof rowTpl.shiftCenter === "number" ? Number(rowTpl.shiftCenter) : 0));
     const oglRef = getOglCenterElevForChainage(ch, savedShift);
-    const savedRl = activeCsTemplate.chainageLevels && activeCsTemplate.chainageLevels[ch] !== undefined
-      ? activeCsTemplate.chainageLevels[ch]
-      : (oglRef !== null ? oglRef : 100.0);
+    const savedRl = rowTpl.chainageLevels && rowTpl.chainageLevels[ch] !== undefined
+      ? rowTpl.chainageLevels[ch]
+      : (activeCsTemplate.chainageLevels && activeCsTemplate.chainageLevels[ch] !== undefined
+        ? activeCsTemplate.chainageLevels[ch]
+        : (oglRef !== null ? oglRef : 100.0));
 
     const tr = document.createElement('tr');
+    tr.setAttribute('data-ch', ch);
     tr.innerHTML =
       '<td>' + (idx + 1) + '</td>' +
       '<td><strong>' + parseFloat(ch).toFixed(3) + '</strong></td>' +
-      '<td><input type="number" class="cs-ch-shift-input" data-ch="' + escapeHtmlAttr(ch) + '" step="0.001" value="' + savedShift.toFixed(3) + '" required oninput="onChainageShiftInput(this)" style="width:110px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:600; text-align:right;"></td>' +
+      '<td><select class="cs-ch-tpl-select" data-ch="' + escapeHtmlAttr(ch) + '" onchange="onIndividualChainageTemplateChange(this)" style="width:175px; padding:5px 7px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:600;">' +
+        buildRowTemplateOptionsHtml(assignedTplId) +
+      '</select></td>' +
+      '<td><input type="number" class="cs-ch-shift-input" data-ch="' + escapeHtmlAttr(ch) + '" step="0.001" value="' + savedShift.toFixed(3) + '" required oninput="onChainageShiftInput(this)" style="width:100px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:600; text-align:right;"></td>' +
       '<td class="cs-ch-ogl-cell" data-ch="' + escapeHtmlAttr(ch) + '">' + (oglRef !== null ? oglRef.toFixed(3) : '--') + '</td>' +
-      '<td><input type="number" class="cs-ch-rl-input" data-ch="' + escapeHtmlAttr(ch) + '" step="0.001" value="' + Number(savedRl).toFixed(3) + '" required style="width:125px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:600; text-align:right;"></td>';
+      '<td><input type="number" class="cs-ch-rl-input" data-ch="' + escapeHtmlAttr(ch) + '" step="0.001" value="' + Number(savedRl).toFixed(3) + '" required onpaste="handleDirectCellExcelPaste(event, ' + idx + ')" style="width:115px; padding:5px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; font-weight:600; text-align:right;"></td>';
     tbody.appendChild(tr);
   });
+}
+
+function onIndividualChainageTemplateChange(sel) {
+  const ch = sel.getAttribute('data-ch');
+  chainageTemplateAssignments[ch] = sel.value;
+  sel.style.borderColor = '#7c3aed';
+  sel.style.backgroundColor = '#f5f3ff';
+}
+
+function setFullChainageRangeInputs() {
+  const chainages = Object.keys(data1 || {}).map(Number).filter(isFinite).sort((a, b) => a - b);
+  if (!chainages.length) return;
+  document.getElementById('applyFromChainage').value = chainages[0].toFixed(3);
+  document.getElementById('applyToChainage').value = chainages[chainages.length - 1].toFixed(3);
+}
+
+function applyTemplateToChainageRange() {
+  const tplId = document.getElementById('applyTplSelect').value;
+  const tpl = savedCsTemplates.find(t => t.id === tplId);
+  if (!tpl) {
+    showToast("Please select a valid CS Template!");
+    return;
+  }
+
+  const fromCh = parseFloat(document.getElementById('applyFromChainage').value);
+  const toCh = parseFloat(document.getElementById('applyToChainage').value);
+  if (isNaN(fromCh) || isNaN(toCh)) {
+    showToast("Enter valid From Chainage and To Chainage values!");
+    return;
+  }
+  const minCh = Math.min(fromCh, toCh);
+  const maxCh = Math.max(fromCh, toCh);
+
+  let updatedCount = 0;
+  document.querySelectorAll('#csChainageRlBody .cs-ch-tpl-select').forEach(sel => {
+    const chStr = sel.getAttribute('data-ch');
+    const chNum = parseFloat(chStr);
+    if (chNum >= minCh - 1e-6 && chNum <= maxCh + 1e-6) {
+      sel.value = tpl.id;
+      chainageTemplateAssignments[chStr] = tpl.id;
+      sel.style.borderColor = '#cbd5e1';
+      sel.style.backgroundColor = '#ffffff';
+      updatedCount++;
+    }
+  });
+
+  if (updatedCount === 0) {
+    showToast("No OGL chainages found between " + minCh.toFixed(3) + " and " + maxCh.toFixed(3) + "!");
+  } else {
+    showToast('Assigned "' + tpl.name + '" to ' + updatedCount + ' chainage(s) from ' + minCh.toFixed(3) + ' to ' + maxCh.toFixed(3) + '.');
+  }
+}
+
+function parseChainageToken(token) {
+  const cleaned = String(token || "").trim();
+  if (!cleaned) return NaN;
+  if (cleaned.includes('+')) {
+    const parts = cleaned.split('+');
+    if (parts.length === 2) {
+      const km = parseFloat(parts[0]);
+      const m = parseFloat(parts[1]);
+      if (!isNaN(km) && !isNaN(m)) return km * 1000 + m;
+    }
+  }
+  return parseFloat(cleaned);
+}
+
+function processExcelDesignLevelText(rawText, startRowIndex) {
+  const statusEl = document.getElementById('excelPasteStatus');
+  if (!rawText || !rawText.trim()) {
+    showToast("Paste Excel rows first!");
+    return;
+  }
+
+  const rows = rawText
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .split('\n')
+    .map(r => r.trim())
+    .filter(r => r.length > 0);
+
+  const rlInputs = Array.from(document.querySelectorAll('#csChainageRlBody .cs-ch-rl-input'));
+  if (!rlInputs.length) return;
+
+  const chainageEntries = rlInputs.map((inp, idx) => ({
+    idx,
+    chStr: inp.getAttribute('data-ch'),
+    chNum: parseFloat(inp.getAttribute('data-ch')),
+    rlInput: inp
+  }));
+
+  let matchedCount = 0;
+  let skippedCount = 0;
+
+  rows.forEach((line, rIdx) => {
+    const cols = line.split(/\t|,/).map(c => c.trim()).filter(c => c !== "");
+    if (!cols.length) return;
+
+    if (rIdx === 0 && isNaN(parseChainageToken(cols[0])) && isNaN(parseFloat(cols[cols.length - 1]))) {
+      return;
+    }
+
+    if (cols.length === 1) {
+      const rlVal = parseFloat(cols[0]);
+      const targetIdx = (typeof startRowIndex === "number" ? startRowIndex : 0) + rIdx;
+      if (!isNaN(rlVal) && targetIdx < chainageEntries.length) {
+        chainageEntries[targetIdx].rlInput.value = rlVal.toFixed(3);
+        matchedCount++;
+      } else {
+        skippedCount++;
+      }
+    } else if (cols.length >= 2) {
+      const chVal = parseChainageToken(cols[0]);
+      const rlVal = parseFloat(cols[cols.length - 1]);
+      if (isNaN(chVal) || isNaN(rlVal)) {
+        skippedCount++;
+        return;
+      }
+      const match = chainageEntries.find(item => Math.abs(item.chNum - chVal) < 1e-3);
+      if (match) {
+        match.rlInput.value = rlVal.toFixed(3);
+        if (cols.length >= 3) {
+          const shiftVal = parseFloat(cols[1]);
+          if (!isNaN(shiftVal)) {
+            const shiftInp = document.querySelector('#csChainageRlBody .cs-ch-shift-input[data-ch="' + CSS.escape(match.chStr) + '"]');
+            if (shiftInp) {
+              shiftInp.value = shiftVal.toFixed(3);
+              updateChainageRowOglPreview(match.chStr, shiftVal);
+            }
+          }
+        }
+        matchedCount++;
+      } else {
+        skippedCount++;
+      }
+    }
+  });
+
+  const msg = "Excel paste applied: " + matchedCount + " chainage(s) updated" + (skippedCount ? ", " + skippedCount + " skipped." : ".");
+  if (statusEl) statusEl.innerText = msg;
+  showToast(msg);
+}
+
+function applyExcelPastedDesignLevels() {
+  const box = document.getElementById('excelDesignPasteBox');
+  processExcelDesignLevelText(box ? box.value : "", 0);
+}
+
+function handleDirectCellExcelPaste(e, rowIdx) {
+  const text = (e.clipboardData || window.clipboardData)?.getData('text');
+  if (!text) return;
+  if (text.includes('\n') || text.includes('\t')) {
+    e.preventDefault();
+    const box = document.getElementById('excelDesignPasteBox');
+    if (box) box.value = text;
+    processExcelDesignLevelText(text, rowIdx);
+  }
 }
 
 function onChainageShiftInput(inp) {
@@ -3488,7 +3699,6 @@ function updateApplyCsTemplateSummary() {
 function onSelectApplyCsTemplate(tplId) {
   setActiveCsTemplateById(tplId);
   updateApplyCsTemplateSummary();
-  renderCsChainageRlTable();
 }
 
 function openApplyCsTemplateModal() {
@@ -3506,14 +3716,17 @@ function openApplyCsTemplateModal() {
     applySel.value = cur.id;
   }
   updateApplyCsTemplateSummary();
+  setFullChainageRangeInputs();
 
   document.getElementById('csQuickFillShift').value = "";
   document.getElementById('csQuickFillRL').value = "";
-  renderCsChainageRlTable();
+  const pasteBox = document.getElementById('excelDesignPasteBox');
+  if (pasteBox) pasteBox.value = "";
+  const statusEl = document.getElementById('excelPasteStatus');
+  if (statusEl) statusEl.innerText = "";
 
+  renderCsChainageRlTable();
   document.getElementById('applyCsTemplateModal').classList.remove('hidden');
-  const firstShift = document.querySelector('#csChainageRlBody .cs-ch-shift-input');
-  if (firstShift) firstShift.focus();
 }
 
 function closeApplyCsTemplateModal() {
@@ -3567,7 +3780,6 @@ function buildSideProfile(sideSign, centerX, centerRL, oglPts, tpl) {
     ? (typeof tpl.leftShoulderCamber === "number" ? tpl.leftShoulderCamber : -2.5)
     : (typeof tpl.rightShoulderCamber === "number" ? tpl.rightShoulderCamber : -2.5);
 
-  // +ve camber rises upward (+dy), -ve camber drops downward (-dy) away from CL
   const cwDeltaY = cwWidth * (cwCamber / 100);
   const cwEdgeX = centerX + sideSign * cwWidth;
   const cwEdgeY = Number((centerRL + cwDeltaY).toFixed(3));
@@ -3641,9 +3853,14 @@ function confirmApplyCsTemplate(e) {
 
   const chainageShifts = {};
   const chainageLevels = {};
+  const rowTemplates = {};
 
   for (const inp of rlInputs) {
     const ch = inp.getAttribute('data-ch');
+    const tplSel = document.querySelector('#csChainageRlBody .cs-ch-tpl-select[data-ch="' + CSS.escape(ch) + '"]');
+    const rowTplId = tplSel ? tplSel.value : activeCsTemplate.id;
+    const rowTpl = savedCsTemplates.find(t => t.id === rowTplId) || activeCsTemplate;
+
     const shiftInp = document.querySelector('#csChainageRlBody .cs-ch-shift-input[data-ch="' + CSS.escape(ch) + '"]');
     const shiftVal = shiftInp ? parseFloat(shiftInp.value) : 0;
     if (isNaN(shiftVal)) {
@@ -3661,22 +3878,33 @@ function confirmApplyCsTemplate(e) {
 
     chainageShifts[ch] = Number(shiftVal.toFixed(3));
     chainageLevels[ch] = Number(rlVal.toFixed(3));
+    rowTemplates[ch] = rowTpl;
+    chainageTemplateAssignments[ch] = rowTpl.id;
+
+    rowTpl.chainageShifts = rowTpl.chainageShifts || {};
+    rowTpl.chainageLevels = rowTpl.chainageLevels || {};
+    rowTpl.chainageShifts[ch] = chainageShifts[ch];
+    rowTpl.chainageLevels[ch] = chainageLevels[ch];
   }
 
-  activeCsTemplate.chainageShifts = chainageShifts;
-  activeCsTemplate.chainageLevels = chainageLevels;
+  activeCsTemplate.chainageShifts = { ...(activeCsTemplate.chainageShifts || {}), ...chainageShifts };
+  activeCsTemplate.chainageLevels = { ...(activeCsTemplate.chainageLevels || {}), ...chainageLevels };
   persistSavedCsTemplates();
 
   const chainages = Object.keys(chainageLevels).sort((a, b) => parseFloat(a) - parseFloat(b));
   const generatedLayerData = {};
+  const uniqueTemplateNames = new Set();
+
   chainages.forEach(ch => {
+    const rowTpl = rowTemplates[ch];
+    uniqueTemplateNames.add((rowTpl.name || "CS Template").trim());
     const shiftCenter = chainageShifts[ch] || 0;
     const designCenterRL = chainageLevels[ch];
-    const stopLayerPts = resolveStopLayerDataForChainage(activeCsTemplate.slopeMode, ch)
+    const stopLayerPts = resolveStopLayerDataForChainage(rowTpl.slopeMode, ch)
       .slice()
       .sort((a, b) => a.x - b.x);
-    const leftPts = buildSideProfile(-1, shiftCenter, designCenterRL, stopLayerPts, activeCsTemplate);
-    const rightPts = buildSideProfile(1, shiftCenter, designCenterRL, stopLayerPts, activeCsTemplate);
+    const leftPts = buildSideProfile(-1, shiftCenter, designCenterRL, stopLayerPts, rowTpl);
+    const rightPts = buildSideProfile(1, shiftCenter, designCenterRL, stopLayerPts, rowTpl);
 
     const combined = [...leftPts, ...rightPts].sort((a, b) => a.x - b.x);
     const deduped = [];
@@ -3690,7 +3918,9 @@ function confirmApplyCsTemplate(e) {
     generatedLayerData[ch] = deduped;
   });
 
-  const tplLayerName = (activeCsTemplate.name || "CS Template").trim();
+  const tplLayerName = uniqueTemplateNames.size === 1
+    ? Array.from(uniqueTemplateNames)[0]
+    : "Design CS Layer";
   csTemplateLayers[tplLayerName] = generatedLayerData;
   data2 = generatedLayerData;
 
@@ -3701,7 +3931,7 @@ function confirmApplyCsTemplate(e) {
 
   closeApplyCsTemplateModal();
   syncChainages();
-  showToast('Applied "' + tplLayerName + '" and saved layer as "' + tplLayerName + '"!');
+  showToast('Generated & applied cross sections (' + tplLayerName + ') across ' + chainages.length + ' chainages!');
 }
 
 window.onload = function () {
@@ -3715,5 +3945,23 @@ window.onload = function () {
   }
 };
   </script>
+<script>
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    const key = e.key.toLowerCase();
+    const ctrlOrCmd = e.ctrlKey || e.metaKey;
+
+    if (
+      (ctrlOrCmd && ["s", "u"].includes(key)) ||
+      e.key === "F12" ||
+      (ctrlOrCmd && e.shiftKey && ["i", "j", "c"].includes(key))
+    ) {
+      e.preventDefault();
+    }
+  });
+</script>
 </body>
 </html>

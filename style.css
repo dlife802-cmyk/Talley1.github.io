@@ -1158,3 +1158,103 @@ input[type="file"].hidden-file {
   border-radius: 3px;
   display: inline-block;
 }
+
+
+/* ==========================================================================
+   Contour & DTM CAD Page Styles (contoor.html)
+   ========================================================================== */
+.contoor-page-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.contoor-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #0d1015;
+  color: #e2e8f0;
+  font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+  min-height: 780px;
+}
+
+.cad-canvas-grid {
+  background-color: #0f141c;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.14) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.ribbon-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ribbon-btn:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #ffffff;
+}
+
+.ribbon-btn.active {
+  background: rgba(14, 165, 233, 0.18);
+  border-color: #0ea5e9;
+  color: #7dd3fc;
+}
+
+.tab-pill {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #283142;
+  background: #141922;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab-pill:hover {
+  color: #f8fafc;
+  border-color: #3b4963;
+}
+
+.tab-pill.active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.cad-input {
+  width: 100%;
+  background: #0f141d;
+  border: 1px solid #2c3648;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  color: #f1f5f9;
+  outline: none;
+}
+
+.cad-input:focus {
+  border-color: #0ea5e9;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .contoor-workspace { background: #ffffff !important; color: #000000 !important; }
+}
