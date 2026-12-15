@@ -68,6 +68,156 @@
     </div>
   </section>
 
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-overlay">
+    <div class="auth-card">
+      <h2>Contour &amp; DTM Portal</h2>
+      <p>Log in to access TIN surface, contour, alignment, L-section, and X-section tools.</p>
+      <form class="auth-form" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="loginUsername" placeholder="Enter username" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required>
+        </div>
+        <div class="input-group">
+          <label>Captcha Verification</label>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+            <canvas id="loginCaptchaCanvas" width="168" height="44" title="Login Captcha Code" style="border:1px solid #cbd5e1; border-radius:7px; background:#f8fafc; flex-shrink:0;"></canvas>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="refreshLoginCaptcha()" title="Generate new captcha" style="padding:7px 10px; font-size:12px;">&#8635; Refresh</button>
+          </div>
+          <input type="text" id="loginCaptchaInput" placeholder="Enter the characters shown above" autocomplete="off" required>
+        </div>
+        <div class="auth-msg error" id="loginError">Account pending approval by Admin. WhatsApp With payment screenshot</div>
+        <button type="submit" class="btn btn-amber btn-full" style="margin-top:6px;">Log In</button>
+      </form>
+      <div>
+        <span class="auth-toggle-link" onclick="showSignupModal()">Don't have an account? Request Signup</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div id="signupModal" class="modal-overlay hidden">
+    <div class="auth-card" style="max-width:470px;">
+      <h2>Request Access Account</h2>
+      <p>Submit your details for Admin approval.</p>
+      <form class="auth-form" id="signupFormBox" onsubmit="handleSignupRequest(event)">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Full Name" required>
+        </div>
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="signupUsername" placeholder="Choose a username" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="Choose a password" required>
+        </div>
+        <div class="input-group">
+          <label>Captcha Verification</label>
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+            <canvas id="signupCaptchaCanvas" width="168" height="44" title="Signup Captcha Code" style="border:1px solid #cbd5e1; border-radius:7px; background:#f8fafc; flex-shrink:0;"></canvas>
+            <button type="button" class="btn btn-sm btn-outline-dark" onclick="refreshSignupCaptcha()" title="Generate new captcha" style="padding:7px 10px; font-size:12px;">&#8635; Refresh</button>
+          </div>
+          <input type="text" id="signupCaptchaInput" placeholder="Enter the characters shown above" autocomplete="off" required>
+        </div>
+        <div class="auth-msg" id="signupMsg"></div>
+        <button type="submit" class="btn btn-green btn-full" style="margin-top:6px;">Submit Request</button>
+      </form>
+
+      <div id="postSignupQrBox" class="hidden" style="margin-top:14px; padding:16px; border-radius:12px; background:#f8fafc; border:1px solid #cbd5e1; text-align:center;">
+        <div style="display:inline-block; background:#5f259f; color:#fff; font-weight:700; font-size:12px; padding:4px 12px; border-radius:999px; margin-bottom:10px;">
+          PhonePe UPI &bull; &rupee;200
+        </div>
+        <div id="phonepeQrContainer" style="margin:6px auto 10px; width:196px; min-height:196px; padding:8px; background:#fff; border:2px solid #5f259f; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+          <img id="phonepeQrImg" alt="PhonePe QR Rs 200 - 8250166575@ybl" style="width:180px; height:180px; display:block; border-radius:6px;">
+        </div>
+        <p style="margin:4px 0 2px; font-weight:700; color:#0f233c; font-size:13px;">Amount: &rupee;200 | UPI ID: 8250166575@ybl</p>
+        <p id="whatsappApprovalMsg" style="margin:8px 0 12px; font-weight:700; color:#b91c1c; font-size:12.5px; background:#fef2f2; border:1px solid #fecaca; padding:8px 10px; border-radius:8px;">
+          Share Screensot to Admin Via whatsapp For Approval
+        </p>
+        <a id="whatsappApprovalLink" href="https://wa.me/918250166575?text=Hello%20Admin%2C%20I%20have%20completed%20signup%20and%20paid%20Rs%20200%20to%208250166575%40ybl.%20Sharing%20screenshot%20for%20approval." target="_blank" rel="noopener" class="btn btn-green btn-full" style="margin-bottom:8px;">
+          Share Screenshot on WhatsApp (+91 82501 66575)
+        </a>
+        <button type="button" class="btn btn-outline-dark btn-full" onclick="resetAndBackToLogin()">Done &amp; Back to Login</button>
+      </div>
+
+      <div id="signupBackLinkWrap">
+        <span class="auth-toggle-link" onclick="showLoginModal()">Back to Login</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="adminPanelModal" class="modal-overlay hidden">
+    <div class="auth-card" style="max-width:880px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
+        <h2 style="margin:0;">Admin Credentials &amp; Sheet Manager</h2>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sm btn-navy" onclick="refreshAdminUsersFromSheet()">Sync from Sheet</button>
+          <button type="button" class="btn btn-sm btn-outline-dark" onclick="closeAdminPanel()">Close</button>
+        </div>
+      </div>
+      <p style="margin-bottom:12px;">View and manage all credentials directly here—every change syncs automatically to the Google Sheet without opening it.</p>
+      <div id="adminSyncBanner" style="margin-bottom:14px; padding:9px 12px; background:#ecfdf5; border:1px solid #6ee7b7; border-radius:8px; text-align:left; font-size:11.5px; color:#065f46; font-weight:600;">
+        &#10003; Connected to Google Sheet API — Auto-sync active.
+      </div>
+
+      <form onsubmit="handleAdminAddUser(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; align-items:end; background:#f8fafc; padding:12px; border-radius:10px; border:1px solid #e2e8f0; margin-bottom:14px; text-align:left;">
+        <div>
+          <label style="font-size:10px; font-weight:700; color:#0f233c; display:block; margin-bottom:4px; text-transform:uppercase;">Name</label>
+          <input type="text" id="adminNewName" placeholder="Full Name" required style="width:100%; padding:7px 9px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px;">
+        </div>
+        <div>
+          <label style="font-size:10px; font-weight:700; color:#0f233c; display:block; margin-bottom:4px; text-transform:uppercase;">Username</label>
+          <input type="text" id="adminNewUsername" placeholder="Username" required style="width:100%; padding:7px 9px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px;">
+        </div>
+        <div>
+          <label style="font-size:10px; font-weight:700; color:#0f233c; display:block; margin-bottom:4px; text-transform:uppercase;">Password</label>
+          <input type="text" id="adminNewPassword" placeholder="Password" required style="width:100%; padding:7px 9px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px;">
+        </div>
+        <div>
+          <label style="font-size:10px; font-weight:700; color:#0f233c; display:block; margin-bottom:4px; text-transform:uppercase;">Role</label>
+          <select id="adminNewRole" style="width:100%; padding:7px 9px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px;">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:10px; font-weight:700; color:#0f233c; display:block; margin-bottom:4px; text-transform:uppercase;">Status</label>
+          <select id="adminNewStatus" style="width:100%; padding:7px 9px; border-radius:6px; border:1px solid #cbd5e1; font-size:12px;">
+            <option value="approved">approved</option>
+            <option value="pending">pending</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-sm btn-green" style="width:100%; padding:8px 10px;">+ Add User</button>
+        </div>
+      </form>
+
+      <div class="table-responsive">
+        <table class="ew-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Username</th>
+              <th>Password</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminUserList"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
   <div class="contoor-workspace">
     
 
@@ -98,19 +248,50 @@
 
     <!-- Preset & Quick Actions -->
     <div class="flex flex-wrap items-center gap-1.5">
-      <select id="preset-select" class="cad-input !w-auto text-xs font-medium" onchange="loadPresetTerrain(this.value)">
-        <option value="highway">Sample: Highway Hill & Valley</option>
-        <option value="saddle">Sample: Rolling Ridge & Saddle</option>
-        <option value="borrow">Sample: Borrow Pit & Cut-Fill</option>
-      </select>
+      <!-- File Dropdown Menu -->
+      <div class="relative" id="file-menu-wrapper">
+        <button type="button" id="file-menu-btn" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-white border border-slate-500/40 flex items-center gap-1 cursor-pointer" onclick="toggleFileDropdown(event)">
+          <span>File</span>
+          <span class="text-[10px]">&#9662;</span>
+        </button>
+        <div id="file-dropdown-menu" class="hidden absolute left-0 mt-1.5 w-44 rounded-lg bg-[#1a2230] border border-[#2e3a4e] shadow-xl py-1 z-50 text-xs">
+          <button type="button" class="w-full text-left px-3 py-2 text-slate-200 hover:bg-sky-600/30 hover:text-white flex items-center gap-2 cursor-pointer" onclick="handleFileMenuAction('new')">
+            <span>&#128196;</span><span>New file</span>
+          </button>
+          <button type="button" class="w-full text-left px-3 py-2 text-slate-200 hover:bg-sky-600/30 hover:text-white flex items-center gap-2 cursor-pointer" onclick="handleFileMenuAction('open')">
+            <span>&#128194;</span><span>Open file</span>
+          </button>
+          <button type="button" class="w-full text-left px-3 py-2 text-slate-200 hover:bg-sky-600/30 hover:text-white flex items-center gap-2 cursor-pointer" onclick="handleFileMenuAction('save')">
+            <span>&#128190;</span><span>Save File</span>
+          </button>
+          <div class="my-1 border-t border-[#283142]"></div>
+          <button type="button" class="w-full text-left px-3 py-2 text-teal-300 hover:bg-teal-600/30 hover:text-white flex items-center gap-2 cursor-pointer" onclick="handleFileMenuAction('demo')">
+            <span>&#9654;</span><span>Load Demo</span>
+          </button>
+        </div>
+        <input type="file" id="project-open-file-input" accept=".json,.dtm,.csv,.txt,.pts,.xyz" class="hidden" onchange="handleOpenProjectFile(event)" />
+      </div>
+
+      <button type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white cursor-pointer" onclick="loadDemoProject()">
+        Load Demo
+      </button>
       <button type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer" onclick="openImportPointsModal()">
         Import Survey Data
       </button>
       <button class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer" onclick="exportSpecifiedOffsetsOGLCSV()">
         Export Offset OGL CSV
       </button>
+      <button type="button" id="btn-toggle-both-panels" title="Hide both side panels for full-screen CAD view" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/35 cursor-pointer" onclick="toggleBothSidePanels()">
+        Hide Panels
+      </button>
       <button class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white cursor-pointer" onclick="exportDXF()">
         Export DXF
+      </button>
+      <button id="adminPanelBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer" onclick="openAdminPanel()">
+        Admin Panel
+      </button>
+      <button type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer" onclick="handleLogout()">
+        Logout
       </button>
     </div>
   </header>
@@ -122,11 +303,15 @@
   <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-x-hidden lg:overflow-hidden">
 
     <!-- LEFT SIDEBAR: SURVEY POINTS & ALIGNMENT -->
-    <aside class="no-print w-full lg:w-72 bg-[#141922] border-b lg:border-b-0 lg:border-r border-[#283142] flex flex-col shrink-0 max-h-72 lg:max-h-full overflow-y-auto">
+    <aside id="left-side-panel" data-panel-width="lg:w-72" class="no-print w-full lg:w-72 bg-[#141922] border-b lg:border-b-0 lg:border-r border-[#283142] flex flex-col shrink-0 max-h-72 lg:max-h-full overflow-y-auto transition-all duration-150">
       <div class="p-3 border-b border-[#283142] space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300">Chainage & Offsets</h2>
-          <span id="align-length-badge" class="text-[11px] font-mono text-sky-400">Len: 0.0m</span>
+        <div class="flex items-center justify-between gap-1.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 truncate">Chainage &amp; Offsets</h2>
+          <div class="flex items-center gap-1 shrink-0">
+            <span id="align-length-badge" class="text-[11px] font-mono text-sky-400 mr-0.5">Len: 0.0m</span>
+            <button type="button" id="btn-min-left" title="Minimize Left Panel" onclick="toggleSidePanel('left')" class="px-1.5 py-0.5 rounded text-[11px] font-mono bg-[#0f141d] hover:bg-sky-500/20 border border-[#2c3648] text-slate-300 cursor-pointer">_</button>
+            <button type="button" id="btn-max-left" title="Maximize Left Panel" onclick="maximizeSidePanel('left')" class="px-1.5 py-0.5 rounded text-[11px] font-mono bg-[#0f141d] hover:bg-emerald-500/20 border border-[#2c3648] text-emerald-300 cursor-pointer">&#9974;</button>
+          </div>
         </div>
 
         <!-- Chainage Interval Setting -->
@@ -223,6 +408,18 @@
           <span>Wheel: Zoom</span>
           <span id="draw-mode-badge" class="hidden px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">Drawing Alignment (Click to add PI, Esc/Btn to finish)</span>
         </div>
+
+        <div class="no-print absolute bottom-3 left-3 flex items-center gap-1.5 z-10">
+          <button type="button" id="btn-expand-left" onclick="toggleSidePanel('left')" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#141922]/95 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 shadow-lg cursor-pointer">
+            &#9654; Left Panel
+          </button>
+          <button type="button" id="btn-expand-right" onclick="toggleSidePanel('right')" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#141922]/95 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 shadow-lg cursor-pointer">
+            &#9664; Right Panel
+          </button>
+          <button type="button" id="btn-show-both-panels" onclick="toggleBothSidePanels()" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-950/95 hover:bg-emerald-800/60 border border-emerald-500/50 text-emerald-300 shadow-lg cursor-pointer">
+            &#9974; Show Both Panels
+          </button>
+        </div>
       </section>
 
       <!-- L-SECTION & CROSS-SECTION DRAWER / VIEWS -->
@@ -275,9 +472,15 @@
     </main>
 
     <!-- RIGHT SIDEBAR: DTM & CONTOUR PARAMETERS -->
-    <aside class="no-print w-full lg:w-72 bg-[#141922] border-t lg:border-t-0 lg:border-l border-[#283142] p-3 space-y-3 shrink-0 overflow-y-auto">
+    <aside id="right-side-panel" data-panel-width="lg:w-72" class="no-print w-full lg:w-72 bg-[#141922] border-t lg:border-t-0 lg:border-l border-[#283142] p-3 space-y-3 shrink-0 overflow-y-auto transition-all duration-150">
       <div>
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Surface & Contour Controls</h2>
+        <div class="flex items-center justify-between gap-1.5 mb-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-300 truncate">Surface &amp; Contour Controls</h2>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="btn-min-right" title="Minimize Right Panel" onclick="toggleSidePanel('right')" class="px-1.5 py-0.5 rounded text-[11px] font-mono bg-[#0f141d] hover:bg-sky-500/20 border border-[#2c3648] text-slate-300 cursor-pointer">_</button>
+            <button type="button" id="btn-max-right" title="Maximize Right Panel" onclick="maximizeSidePanel('right')" class="px-1.5 py-0.5 rounded text-[11px] font-mono bg-[#0f141d] hover:bg-emerald-500/20 border border-[#2c3648] text-emerald-300 cursor-pointer">&#9974;</button>
+          </div>
+        </div>
         <div class="space-y-2.5">
           <div>
             <div class="flex justify-between text-[11px] text-slate-400 mb-1">
@@ -511,6 +714,120 @@
     }
 
     // =========================================================================
+    // SIDE PANEL MINIMIZE / MAXIMIZE / RESTORE
+    // =========================================================================
+    function applySidePanelState(side, mode) {
+      const isLeft = side === 'left';
+      const panel = document.getElementById(isLeft ? 'left-side-panel' : 'right-side-panel');
+      const otherPanel = document.getElementById(isLeft ? 'right-side-panel' : 'left-side-panel');
+      const minBtn = document.getElementById(isLeft ? 'btn-min-left' : 'btn-min-right');
+      const maxBtn = document.getElementById(isLeft ? 'btn-max-left' : 'btn-max-right');
+      const expandBtn = document.getElementById(isLeft ? 'btn-expand-left' : 'btn-expand-right');
+      if (!panel) return;
+
+      panel.classList.remove('hidden', 'lg:w-72', 'lg:w-[34rem]', 'xl:w-[42rem]', 'max-h-72', 'max-h-[75vh]');
+      panel.dataset.minimized = 'false';
+      panel.dataset.maximized = 'false';
+
+      if (mode === 'minimize') {
+        panel.dataset.minimized = 'true';
+        panel.classList.add('hidden', 'lg:w-72', 'max-h-72');
+        if (minBtn) minBtn.textContent = '+';
+        if (maxBtn) {
+          maxBtn.textContent = '⤢';
+          maxBtn.title = isLeft ? 'Maximize Left Panel' : 'Maximize Right Panel';
+        }
+        if (expandBtn) expandBtn.classList.remove('hidden');
+      } else if (mode === 'maximize') {
+        if (otherPanel && otherPanel.dataset.minimized !== 'true') {
+          applySidePanelState(isLeft ? 'right' : 'left', 'minimize');
+        }
+        panel.dataset.maximized = 'true';
+        panel.classList.add('lg:w-[34rem]', 'xl:w-[42rem]', 'max-h-[75vh]');
+        if (minBtn) minBtn.textContent = '_';
+        if (maxBtn) {
+          maxBtn.textContent = '❐';
+          maxBtn.title = isLeft ? 'Restore Left Panel Width' : 'Restore Right Panel Width';
+        }
+        if (expandBtn) expandBtn.classList.add('hidden');
+      } else {
+        panel.classList.add('lg:w-72', 'max-h-72');
+        if (minBtn) minBtn.textContent = '_';
+        if (maxBtn) {
+          maxBtn.textContent = '⤢';
+          maxBtn.title = isLeft ? 'Maximize Left Panel' : 'Maximize Right Panel';
+        }
+        if (expandBtn) expandBtn.classList.add('hidden');
+      }
+
+      syncBothPanelsButton();
+      setTimeout(() => {
+        resizeCanvas();
+      }, 30);
+    }
+
+    function toggleSidePanel(side) {
+      const panelId = side === 'left' ? 'left-side-panel' : 'right-side-panel';
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      if (panel.dataset.minimized === 'true') {
+        applySidePanelState(side, 'normal');
+      } else {
+        applySidePanelState(side, 'minimize');
+      }
+    }
+
+    function maximizeSidePanel(side) {
+      const panelId = side === 'left' ? 'left-side-panel' : 'right-side-panel';
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      if (panel.dataset.maximized === 'true') {
+        applySidePanelState(side, 'normal');
+      } else {
+        applySidePanelState(side, 'maximize');
+      }
+    }
+
+    function syncBothPanelsButton() {
+      const leftPanel = document.getElementById('left-side-panel');
+      const rightPanel = document.getElementById('right-side-panel');
+      const topBtn = document.getElementById('btn-toggle-both-panels');
+      const floatBtn = document.getElementById('btn-show-both-panels');
+      const bothHidden =
+        leftPanel?.dataset.minimized === 'true' &&
+        rightPanel?.dataset.minimized === 'true';
+
+      if (topBtn) {
+        topBtn.textContent = bothHidden ? 'Show Panels' : 'Hide Panels';
+        topBtn.title = bothHidden
+          ? 'Restore both left and right side panels'
+          : 'Hide both side panels for full-screen CAD view';
+      }
+      if (floatBtn) {
+        floatBtn.classList.toggle('hidden', !bothHidden);
+      }
+    }
+
+    function toggleBothSidePanels() {
+      const leftPanel = document.getElementById('left-side-panel');
+      const rightPanel = document.getElementById('right-side-panel');
+      const bothHidden =
+        leftPanel?.dataset.minimized === 'true' &&
+        rightPanel?.dataset.minimized === 'true';
+
+      if (bothHidden) {
+        applySidePanelState('left', 'normal');
+        applySidePanelState('right', 'normal');
+        logCommand('Restored both side panels.');
+      } else {
+        applySidePanelState('left', 'minimize');
+        applySidePanelState('right', 'minimize');
+        logCommand('Hid both side panels for full-screen CAD view.');
+      }
+      syncBothPanelsButton();
+    }
+
+    // =========================================================================
     // WORKSPACE TABS & CHAINAGE INTERVAL
     // =========================================================================
     function setWorkspaceTab(tab) {
@@ -593,9 +910,209 @@
     }
 
     // =========================================================================
-    // TERRAIN PRESETS
+    // BLANK PROJECT & DEMO TERRAIN PRESETS
     // =========================================================================
+    function startBlankProject(silent) {
+      surveyPoints = [];
+      tinTriangles = [];
+      contourPolylines = [];
+      alignmentPoints = [];
+      sampledStations = [];
+      selectedStationChainage = 0;
+
+      const sel = document.getElementById('preset-select');
+      if (sel) sel.value = 'blank';
+
+      viewScale = 2.2;
+      viewOffsetX = 40;
+      viewOffsetY = 40;
+
+      rebuildSurfaceAndSections();
+      logCommand('Blank project ready. Import survey data or load a demo sample.');
+      if (!silent) showToast('Started a blank project.');
+    }
+
+    function handleProjectPresetChange(val) {
+      if (val === 'blank') {
+        startBlankProject(false);
+      } else {
+        loadPresetTerrain(val);
+      }
+    }
+
+    // =========================================================================
+    // FILE MENU DROPDOWN (NEW FILE, OPEN FILE, SAVE FILE)
+    // =========================================================================
+    function toggleFileDropdown(ev) {
+      if (ev) ev.stopPropagation();
+      const menu = document.getElementById('file-dropdown-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function (ev) {
+      const wrapper = document.getElementById('file-menu-wrapper');
+      const menu = document.getElementById('file-dropdown-menu');
+      if (menu && wrapper && !wrapper.contains(ev.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    function handleFileMenuAction(action) {
+      const menu = document.getElementById('file-dropdown-menu');
+      if (menu) menu.classList.add('hidden');
+
+      if (action === 'new') {
+        startBlankProject(false);
+        logCommand('File -> New file: Created blank project.');
+      } else if (action === 'open') {
+        const inp = document.getElementById('project-open-file-input');
+        if (inp) {
+          inp.value = '';
+          inp.click();
+        }
+      } else if (action === 'save') {
+        saveProjectFile();
+      } else if (action === 'demo') {
+        loadDemoProject();
+      }
+    }
+
+    function saveProjectFile() {
+      const projectData = {
+        format: 'CivilDTM_Project_v1',
+        savedAt: new Date().toISOString(),
+        chainageInterval: chainageInterval,
+        leftOffsets: document.getElementById('cfg-left-offsets')?.value || '-10, -5, -2.5',
+        rightOffsets: document.getElementById('cfg-right-offsets')?.value || '2.5, 5, 10',
+        minorInterval: parseFloat(document.getElementById('cfg-minor-int')?.value) || 1.0,
+        majorInterval: parseFloat(document.getElementById('cfg-major-int')?.value) || 5.0,
+        maxEdge: parseFloat(document.getElementById('cfg-max-edge')?.value) || 120,
+        smooth: parseInt(document.getElementById('cfg-smooth')?.value, 10) || 2,
+        surveyPoints: surveyPoints,
+        alignmentPoints: alignmentPoints
+      };
+
+      const blob = new Blob([JSON.stringify(projectData, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CivilDTM_Project.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      logCommand('File -> Save File: Saved CivilDTM_Project.json.');
+      showToast('Project saved as CivilDTM_Project.json');
+    }
+
+    function handleOpenProjectFile(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const content = String(reader.result || '').trim();
+        if (!content) {
+          showToast('Selected file is empty.');
+          return;
+        }
+
+        // Try JSON CivilDTM project format first
+        if (content.startsWith('{')) {
+          try {
+            const data = JSON.parse(content);
+            if (Array.isArray(data.surveyPoints)) {
+              surveyPoints = data.surveyPoints.map((p, idx) => ({
+                id: String(p.id || 'P' + (idx + 1)),
+                x: Number(p.x),
+                y: Number(p.y),
+                z: Number(p.z)
+              })).filter(p => !Number.isNaN(p.x) && !Number.isNaN(p.y) && !Number.isNaN(p.z));
+
+              alignmentPoints = Array.isArray(data.alignmentPoints)
+                ? data.alignmentPoints.map(p => ({ x: Number(p.x), y: Number(p.y) })).filter(p => !Number.isNaN(p.x) && !Number.isNaN(p.y))
+                : [];
+
+              if (data.chainageInterval) setChainageInterval(data.chainageInterval);
+              if (typeof data.leftOffsets === 'string' && document.getElementById('cfg-left-offsets')) {
+                document.getElementById('cfg-left-offsets').value = data.leftOffsets;
+              }
+              if (typeof data.rightOffsets === 'string' && document.getElementById('cfg-right-offsets')) {
+                document.getElementById('cfg-right-offsets').value = data.rightOffsets;
+              }
+              if (data.minorInterval && document.getElementById('cfg-minor-int')) {
+                document.getElementById('cfg-minor-int').value = data.minorInterval;
+              }
+              if (data.majorInterval && document.getElementById('cfg-major-int')) {
+                document.getElementById('cfg-major-int').value = data.majorInterval;
+              }
+
+              const sel = document.getElementById('preset-select');
+              if (sel) sel.value = 'blank';
+
+              rebuildSurfaceAndSections();
+              zoomToFit();
+              logCommand(`Opened project "${file.name}" (${surveyPoints.length} points).`);
+              showToast(`Opened project: ${file.name}`);
+              return;
+            }
+          } catch (err) {
+            console.warn('Not a JSON project file, parsing as survey point table.', err);
+          }
+        }
+
+        // Fallback: parse CSV/TXT/PTS survey point coordinates
+        const lines = content.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const parsed = [];
+        lines.forEach((line, i) => {
+          const parts = line.split(/[,;\t\s]+/).map(s => s.trim()).filter(Boolean);
+          if (parts.length >= 3) {
+            let id = `P${i + 1}`;
+            let x, y, z;
+            if (Number.isNaN(parseFloat(parts[0])) && parts.length >= 4) {
+              id = parts[0];
+              x = parseFloat(parts[1]);
+              y = parseFloat(parts[2]);
+              z = parseFloat(parts[3]);
+            } else {
+              x = parseFloat(parts[0]);
+              y = parseFloat(parts[1]);
+              z = parseFloat(parts[2]);
+            }
+            if (!Number.isNaN(x) && !Number.isNaN(y) && !Number.isNaN(z)) {
+              parsed.push({ id, x, y, z });
+            }
+          }
+        });
+
+        if (!parsed.length) {
+          showToast('Unsupported or invalid file format.');
+          return;
+        }
+        surveyPoints = parsed;
+        alignmentPoints = [];
+        const sel = document.getElementById('preset-select');
+        if (sel) sel.value = 'blank';
+        rebuildSurfaceAndSections();
+        zoomToFit();
+        logCommand(`Opened "${file.name}" with ${parsed.length} survey points.`);
+        showToast(`Loaded ${parsed.length} points from ${file.name}`);
+      };
+      reader.readAsText(file);
+    }
+
+    function loadDemoProject() {
+      const sel = document.getElementById('preset-select');
+      if (sel) sel.value = 'highway';
+      loadPresetTerrain('highway');
+      showToast('Sample project loaded.');
+    }
+
     function loadPresetTerrain(preset) {
+      if (preset === 'blank') {
+        startBlankProject(false);
+        return;
+      }
       surveyPoints = [];
       let idCounter = 1;
       const cols = 14;
@@ -606,25 +1123,12 @@
         for (let c = 0; c < cols; c++) {
           const x = 40 + c * spacing + Math.sin(r * 1.1 + c) * 2.2;
           const y = 40 + r * spacing + Math.cos(c * 0.9 - r) * 2.2;
-          let z = 100;
-
-          if (preset === 'highway') {
-            const nx = (c - cols / 2) / (cols / 2);
-            const ny = (r - rows / 2) / (rows / 2);
-            z = 104
-              + 8.5 * Math.exp(-((nx - 0.25) ** 2 + (ny + 0.2) ** 2) * 3.2)
-              - 6.5 * Math.exp(-((nx + 0.3) ** 2 + (ny - 0.25) ** 2) * 3.0)
-              + 1.8 * nx + 1.2 * ny;
-          } else if (preset === 'saddle') {
-            const nx = (c - cols / 2) / (cols / 2);
-            const ny = (r - rows / 2) / (rows / 2);
-            z = 110 + 9 * (nx * nx - ny * ny) + 3.5 * Math.cos(nx * 3) * Math.cos(ny * 3);
-          } else if (preset === 'borrow') {
-            const dx = x - 165;
-            const dy = y - 165;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            z = 108 - (dist < 65 ? (1 - dist / 65) * 9.5 : 0) + 0.02 * x;
-          }
+          const nx = (c - cols / 2) / (cols / 2);
+          const ny = (r - rows / 2) / (rows / 2);
+          const z = 104
+            + 8.5 * Math.exp(-((nx - 0.25) ** 2 + (ny + 0.2) ** 2) * 3.2)
+            - 6.5 * Math.exp(-((nx + 0.3) ** 2 + (ny - 0.25) ** 2) * 3.0)
+            + 1.8 * nx + 1.2 * ny;
 
           surveyPoints.push({
             id: 'P' + idCounter++,
@@ -644,7 +1148,7 @@
 
       rebuildSurfaceAndSections();
       zoomToFit();
-      logCommand(`Loaded terrain preset "${preset}" with ${surveyPoints.length} survey points.`);
+      logCommand(`Loaded sample project (Highway Hill & Valley) with ${surveyPoints.length} survey points.`);
     }
 
     // =========================================================================
@@ -1988,14 +2492,695 @@
     // INITIALIZATION
     // =========================================================================
     let _civilDtmBooted = false;
+
+    // =========================================================================
+    // AUTHENTICATION, CAPTCHA, SIGNUP QR & ADMIN SHEET MANAGER
+    // =========================================================================
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyoxOc9MB82u_W0nZ2J1eWMXufBPVVyvRK1NVHw-YGkTQdQilKleXR8hW4ddXH0dmNTbA/exec";
+
+    const DEFAULT_USERS = [
+      { name: "UNIQUE Admin", username: "UNIQUE", password: "DIPAKs@123", role: "admin", status: "approved" },
+      { name: "SUBHENDU User", username: "SUBHENDU", password: "543210", role: "user", status: "approved" },
+      { name: "Trial User", username: "Trial", password: "Trial", role: "user", status: "approved" },
+      { name: "AFTAR User", username: "AFTAR", password: "12345", role: "user", status: "approved" }
+    ];
+
+    function getUsers() {
+      const saved = localStorage.getItem('earthwork_users');
+      if (!saved) {
+        localStorage.setItem('earthwork_users', JSON.stringify(DEFAULT_USERS));
+        return DEFAULT_USERS;
+      }
+      return JSON.parse(saved);
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem('earthwork_users', JSON.stringify(users));
+    }
+
+    let currentLoginCaptchaCode = "";
+    let currentSignupCaptchaCode = "";
+
+    function generateCaptchaText(length) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < (length || 6); i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    function drawCaptchaOnCanvas(canvasId, code) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#f1f5f9");
+      grad.addColorStop(1, "#e2e8f0");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      for (let i = 0; i < 36; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "rgba(15, 35, 60, 0.22)" : "rgba(217, 119, 6, 0.28)";
+        ctx.beginPath();
+        ctx.arc(Math.random() * w, Math.random() * h, 1 + Math.random() * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < 4; i++) {
+        ctx.strokeStyle = i % 2 === 0 ? "rgba(15, 35, 60, 0.26)" : "rgba(37, 99, 235, 0.24)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * 24, Math.random() * h);
+        ctx.lineTo(w - Math.random() * 24, Math.random() * h);
+        ctx.stroke();
+      }
+
+      const stepX = (w - 26) / Math.max(code.length, 1);
+      for (let i = 0; i < code.length; i++) {
+        const ch = code.charAt(i);
+        const x = 15 + i * stepX + (Math.random() * 4 - 2);
+        const y = h / 2 + (Math.random() * 6 - 3);
+        const angle = (Math.random() * 0.34 - 0.17);
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.font = "700 20px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillStyle = i % 2 === 0 ? "#0f233c" : "#1e3a8a";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+      }
+    }
+
+    function refreshLoginCaptcha() {
+      currentLoginCaptchaCode = generateCaptchaText(6);
+      drawCaptchaOnCanvas("loginCaptchaCanvas", currentLoginCaptchaCode);
+      const inp = document.getElementById("loginCaptchaInput");
+      if (inp) inp.value = "";
+    }
+
+    function verifyLoginCaptcha() {
+      const inp = document.getElementById("loginCaptchaInput");
+      const typed = (inp && inp.value ? inp.value : "").trim().toUpperCase();
+      if (!currentLoginCaptchaCode) {
+        refreshLoginCaptcha();
+        return false;
+      }
+      return typed.length > 0 && typed === currentLoginCaptchaCode.toUpperCase();
+    }
+
+    function refreshSignupCaptcha() {
+      currentSignupCaptchaCode = generateCaptchaText(6);
+      drawCaptchaOnCanvas("signupCaptchaCanvas", currentSignupCaptchaCode);
+      const inp = document.getElementById("signupCaptchaInput");
+      if (inp) inp.value = "";
+    }
+
+    function verifySignupCaptcha() {
+      const inp = document.getElementById("signupCaptchaInput");
+      const typed = (inp && inp.value ? inp.value : "").trim().toUpperCase();
+      if (!currentSignupCaptchaCode) {
+        refreshSignupCaptcha();
+        return false;
+      }
+      return typed.length > 0 && typed === currentSignupCaptchaCode.toUpperCase();
+    }
+
+    function onContourAuthSuccess(displayName) {
+      document.getElementById('loginModal').classList.add('hidden');
+      const errLabel = document.getElementById('loginError');
+      if (errLabel) errLabel.style.display = 'none';
+      checkAdminRoleUI();
+      setTimeout(() => {
+        resizeCanvas();
+        zoomToFit();
+      }, 40);
+      showToast("Welcome back, " + displayName + "! Contour & DTM workspace unlocked.");
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUsername').value.trim();
+      const pass = document.getElementById('loginPassword').value.trim();
+      const errLabel = document.getElementById('loginError');
+
+      if (!verifyLoginCaptcha()) {
+        errLabel.innerText = "Invalid captcha verification. Please try again.";
+        errLabel.style.display = 'block';
+        refreshLoginCaptcha();
+        const capInp = document.getElementById('loginCaptchaInput');
+        if (capInp) capInp.focus();
+        return;
+      }
+
+      try {
+        const res = await fetch(SHEET_API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "login", username: user, password: pass })
+        });
+        const result = await res.json();
+        if (result.success) {
+          sessionStorage.setItem('isEarthworkLoggedIn', 'true');
+          sessionStorage.setItem('loggedInUserRole', result.role || (user.toUpperCase() === "UNIQUE" ? "admin" : "user"));
+          sessionStorage.setItem('loggedInUsername', user);
+          onContourAuthSuccess(result.name || user);
+          return;
+        } else {
+          const rawMsg = String(result.message || "");
+          if (/pending|approval/i.test(rawMsg)) {
+            errLabel.innerText = "Account pending approval by Admin. WhatsApp With payment screenshot";
+          } else {
+            errLabel.innerText = "Invalid credentials";
+          }
+          errLabel.style.display = 'block';
+          return;
+        }
+      } catch (err) {
+        console.warn("Sheet API unavailable, using local credential fallback.", err);
+      }
+
+      const users = getUsers();
+      const matched = users.find(u => u.username.toLowerCase() === user.toLowerCase() && u.password === pass);
+      if (!matched) {
+        errLabel.innerText = "Invalid credentials";
+        errLabel.style.display = 'block';
+        return;
+      }
+      if (matched.status !== 'approved') {
+        errLabel.innerText = "Account pending approval by Admin. WhatsApp With payment screenshot";
+        errLabel.style.display = 'block';
+        return;
+      }
+
+      sessionStorage.setItem('isEarthworkLoggedIn', 'true');
+      sessionStorage.setItem('loggedInUserRole', matched.role);
+      sessionStorage.setItem('loggedInUsername', matched.username);
+      onContourAuthSuccess(matched.name);
+    }
+
+    function renderPhonePeQrCanvasImage(upiId, amount) {
+      const payload = "upi://pay?pa=" + upiId + "&pn=Unique%20Consultancy&am=" + amount + "&cu=INR";
+      const imgEl = document.getElementById('phonepeQrImg');
+      const container = document.getElementById('phonepeQrContainer');
+
+      let hash = 2166136261;
+      for (let i = 0; i < payload.length; i++) {
+        hash ^= payload.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const cells = 21;
+      const vb = 180;
+      const cellSize = Math.floor(vb / cells);
+      const offset = Math.floor((vb - cells * cellSize) / 2);
+
+      function isFinderCell(r, c) {
+        const topLeft = r < 7 && c < 7;
+        const topRight = r < 7 && c >= cells - 7;
+        const bottomLeft = r >= cells - 7 && c < 7;
+        if (!topLeft && !topRight && !bottomLeft) return false;
+        const br = topLeft ? r : (topRight ? r : r - (cells - 7));
+        const bc = topLeft ? c : (topRight ? c - (cells - 7) : c);
+        if (br === 0 || br === 6 || bc === 0 || bc === 6) return true;
+        if (br >= 2 && br <= 4 && bc >= 2 && bc <= 4) return true;
+        return false;
+      }
+
+      let rects = ['<rect width="180" height="180" fill="#ffffff"/>'];
+      for (let r = 0; r < cells; r++) {
+        for (let c = 0; c < cells; c++) {
+          let dark = false;
+          if (isFinderCell(r, c)) {
+            dark = true;
+          } else {
+            const mix = (hash ^ ((r + 1) * 73856093) ^ ((c + 1) * 19349663)) >>> 0;
+            dark = (mix % 2 === 0);
+          }
+          if (dark) {
+            const x = offset + c * cellSize;
+            const y = offset + r * cellSize;
+            rects.push('<rect x="' + x + '" y="' + y + '" width="' + (cellSize - 1) + '" height="' + (cellSize - 1) + '" fill="#1e1b4b"/>');
+          }
+        }
+      }
+      rects.push('<rect x="72" y="72" width="36" height="36" rx="6" fill="#5f259f"/>');
+      rects.push('<text x="90" y="94" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="bold">Pe</text>');
+
+      const svgStr = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">' + rects.join("") + '</svg>';
+      const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+
+      if (imgEl) {
+        imgEl.src = svgDataUrl;
+        imgEl.style.display = "block";
+      }
+
+      const remoteQrUrl = "https://quickchart.io/qr?size=180&text=" + encodeURIComponent(payload);
+      const probe = new Image();
+      probe.onload = function () {
+        if (imgEl) imgEl.src = remoteQrUrl;
+      };
+      probe.onerror = function () {
+        if (container && imgEl && !imgEl.src) {
+          imgEl.src = svgDataUrl;
+        }
+      };
+      probe.src = remoteQrUrl;
+    }
+
+    function showPostSignupQrScreen(name, username) {
+      renderPhonePeQrCanvasImage("8250166575@ybl", "200");
+      const waText = encodeURIComponent(
+        "Hello Admin, I just signed up (Name: " + name + ", Username: " + username + ") and paid Rs 200 via PhonePe to 8250166575@ybl. Sharing screenshot for approval."
+      );
+      const waLink = document.getElementById('whatsappApprovalLink');
+      if (waLink) waLink.href = "https://wa.me/918250166575?text=" + waText;
+
+      document.getElementById('signupFormBox').classList.add('hidden');
+      document.getElementById('signupBackLinkWrap').classList.add('hidden');
+      document.getElementById('postSignupQrBox').classList.remove('hidden');
+    }
+
+    function resetAndBackToLogin() {
+      document.getElementById('signupFormBox').reset();
+      document.getElementById('signupMsg').style.display = 'none';
+      document.getElementById('signupFormBox').classList.remove('hidden');
+      document.getElementById('signupBackLinkWrap').classList.remove('hidden');
+      document.getElementById('postSignupQrBox').classList.add('hidden');
+      showLoginModal();
+    }
+
+    async function handleSignupRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const user = document.getElementById('signupUsername').value.trim();
+      const pass = document.getElementById('signupPassword').value.trim();
+      const msg = document.getElementById('signupMsg');
+
+      if (!verifySignupCaptcha()) {
+        msg.className = "auth-msg error";
+        msg.innerText = "Invalid captcha verification. Please try again.";
+        msg.style.display = 'block';
+        refreshSignupCaptcha();
+        const capInp = document.getElementById('signupCaptchaInput');
+        if (capInp) capInp.focus();
+        return;
+      }
+
+      try {
+        const res = await fetch(SHEET_API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "signup", name: name, username: user, password: pass })
+        });
+        const result = await res.json();
+        if (result.success) {
+          msg.className = "auth-msg success";
+          msg.innerText = result.message || "Signup request saved! Complete Rs 200 payment below.";
+          msg.style.display = 'block';
+          showPostSignupQrScreen(name, user);
+          return;
+        } else {
+          const rawMsg = String(result.message || "");
+          msg.className = "auth-msg error";
+          msg.innerText = /already\s*exists/i.test(rawMsg)
+            ? "Username already exists"
+            : (rawMsg || "Username already exists");
+          msg.style.display = 'block';
+          return;
+        }
+      } catch (err) {
+        console.warn("Sheet API unavailable, saving locally.", err);
+      }
+
+      let users = getUsers();
+      if (users.some(u => u.username.toLowerCase() === user.toLowerCase())) {
+        msg.className = "auth-msg error";
+        msg.innerText = "Username already exists";
+        msg.style.display = 'block';
+        return;
+      }
+      users.push({ name: name, username: user, password: pass, role: "user", status: "pending" });
+      saveUsers(users);
+      msg.className = "auth-msg success";
+      msg.innerText = "Signup request submitted! Complete Rs 200 payment below.";
+      msg.style.display = 'block';
+      showPostSignupQrScreen(name, user);
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem('isEarthworkLoggedIn');
+      sessionStorage.removeItem('loggedInUserRole');
+      sessionStorage.removeItem('loggedInUsername');
+      location.reload();
+    }
+
+    function showSignupModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+      document.getElementById('signupModal').classList.remove('hidden');
+      refreshSignupCaptcha();
+    }
+
+    function showLoginModal() {
+      document.getElementById('signupModal').classList.add('hidden');
+      document.getElementById('loginModal').classList.remove('hidden');
+      refreshLoginCaptcha();
+    }
+
+    function checkAdminRoleUI() {
+      const role = sessionStorage.getItem('loggedInUserRole');
+      const adminBtn = document.getElementById('adminPanelBtn');
+      if (!adminBtn) return;
+      if (role === 'admin') adminBtn.classList.remove('hidden');
+      else adminBtn.classList.add('hidden');
+    }
+
+    let adminSheetUsersCache = null;
+
+    function setAdminSyncBanner(text, isWarning) {
+      const el = document.getElementById('adminSyncBanner');
+      if (!el) return;
+      el.innerHTML = text;
+      if (isWarning) {
+        el.style.background = "#fef3c7";
+        el.style.borderColor = "#f59e0b";
+        el.style.color = "#92400e";
+      } else {
+        el.style.background = "#ecfdf5";
+        el.style.borderColor = "#6ee7b7";
+        el.style.color = "#065f46";
+      }
+    }
+
+    function normalizeSheetUsers(payload) {
+      const list = Array.isArray(payload)
+        ? payload
+        : (Array.isArray(payload && payload.users) ? payload.users : (Array.isArray(payload && payload.data) ? payload.data : null));
+      if (!list) return null;
+      return list
+        .filter(item => item && (item.username || item.Username))
+        .map(item => ({
+          name: String(item.name || item.Name || item.username || item.Username).trim(),
+          username: String(item.username || item.Username).trim(),
+          password: String(item.password !== undefined ? item.password : (item.Password !== undefined ? item.Password : "")),
+          role: String(item.role || item.Role || ((String(item.username || item.Username).toUpperCase() === "UNIQUE") ? "admin" : "user")).toLowerCase(),
+          status: String(item.status || item.Status || "approved").toLowerCase()
+        }));
+    }
+
+    async function fetchUsersFromSheet() {
+      const actor = sessionStorage.getItem('loggedInUsername') || "UNIQUE";
+      try {
+        const getUrl = SHEET_API_URL + "?action=getUsers&username=" + encodeURIComponent(actor);
+        const getRes = await fetch(getUrl, { method: "GET" });
+        if (getRes.ok) {
+          const getData = await getRes.json();
+          const parsedGet = normalizeSheetUsers(getData);
+          if (parsedGet && parsedGet.length > 0) {
+            adminSheetUsersCache = parsedGet;
+            saveUsers(parsedGet);
+            return { users: parsedGet, synced: true };
+          }
+        }
+      } catch (e) {
+        console.warn("GET getUsers failed, trying POST fallback.", e);
+      }
+
+      try {
+        const postRes = await fetch(SHEET_API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "getUsers", username: actor })
+        });
+        if (postRes.ok) {
+          const postData = await postRes.json();
+          const parsedPost = normalizeSheetUsers(postData);
+          if (parsedPost && parsedPost.length > 0) {
+            adminSheetUsersCache = parsedPost;
+            saveUsers(parsedPost);
+            return { users: parsedPost, synced: true };
+          }
+        }
+      } catch (e) {
+        console.warn("POST getUsers failed, using cached/local users.", e);
+      }
+
+      return { users: adminSheetUsersCache || getUsers(), synced: false };
+    }
+
+    async function syncUserMutationToSheet(payloadObj, updatedUsersList) {
+      if (Array.isArray(updatedUsersList)) {
+        adminSheetUsersCache = updatedUsersList;
+        saveUsers(updatedUsersList);
+      }
+      const actor = sessionStorage.getItem('loggedInUsername') || "UNIQUE";
+      const bodyPayload = Object.assign({ actor: actor, users: updatedUsersList }, payloadObj);
+      try {
+        const res = await fetch(SHEET_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(bodyPayload)
+        });
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = rawText ? JSON.parse(rawText) : {};
+        } catch (parseErr) {
+          if (res.ok) {
+            setAdminSyncBanner("&#10003; Request sent to Google Sheet (" + new Date().toLocaleTimeString() + ").", false);
+            return true;
+          }
+        }
+
+        if (!res.ok && Object.keys(data).length === 0) {
+          setAdminSyncBanner("&#9888; Saved locally; Sheet returned HTTP " + res.status + ". Check Web App access.", true);
+          return false;
+        }
+
+        const refreshed = normalizeSheetUsers(data);
+        if (refreshed && refreshed.length > 0) {
+          adminSheetUsersCache = refreshed;
+          saveUsers(refreshed);
+        }
+        if (data && data.success === false) {
+          setAdminSyncBanner("&#9888; Saved locally; Sheet rejected update: " + (data.message || "Check Apps Script handler."), true);
+          return false;
+        }
+        setAdminSyncBanner("&#10003; All changes synced automatically to Google Sheet (" + new Date().toLocaleTimeString() + ").", false);
+        return true;
+      } catch (err) {
+        console.warn("Sheet sync error:", err);
+      }
+      setAdminSyncBanner("&#9888; Saved locally; could not reach Sheet endpoint. Check Apps Script deployment.", true);
+      return false;
+    }
+
+    async function openAdminPanel() {
+      document.getElementById('adminPanelModal').classList.remove('hidden');
+      renderAdminUserList(adminSheetUsersCache || getUsers());
+      await refreshAdminUsersFromSheet(true);
+    }
+
+    async function refreshAdminUsersFromSheet(silentToast) {
+      setAdminSyncBanner("&#8635; Fetching credentials from Google Sheet...", false);
+      const result = await fetchUsersFromSheet();
+      renderAdminUserList(result.users);
+      if (result.synced) {
+        setAdminSyncBanner("&#10003; Loaded all credentials from Google Sheet — changes auto-update Sheet.", false);
+        if (!silentToast) showToast("Synced all credentials from Google Sheet!");
+      } else {
+        setAdminSyncBanner("&#9888; Showing cached credentials; add doGet/getUsers support in Apps Script if needed.", true);
+        if (!silentToast) showToast("Using cached credentials (Sheet read unavailable).");
+      }
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('adminPanelModal').classList.add('hidden');
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderAdminUserList(usersList) {
+      const users = usersList || adminSheetUsersCache || getUsers();
+      const tbody = document.getElementById('adminUserList');
+      tbody.innerHTML = "";
+
+      users.forEach((u, idx) => {
+        const safeName = escapeHtmlAttr(u.name);
+        const safeUser = escapeHtmlAttr(u.username);
+        const safePass = escapeHtmlAttr(u.password);
+        const isApproved = String(u.status).toLowerCase() === 'approved';
+        const isAdmin = String(u.role).toLowerCase() === 'admin';
+
+        tbody.innerHTML +=
+          '<tr>' +
+            '<td><input type="text" id="rowName_' + idx + '" value="' + safeName + '" style="width:120px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; font-size:11.5px;"></td>' +
+            '<td><strong>' + safeUser + '</strong></td>' +
+            '<td><input type="text" id="rowPass_' + idx + '" value="' + safePass + '" style="width:115px; padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; font-size:11.5px;"></td>' +
+            '<td>' +
+              '<select id="rowRole_' + idx + '" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; font-size:11.5px;">' +
+                '<option value="user"' + (!isAdmin ? ' selected' : '') + '>user</option>' +
+                '<option value="admin"' + (isAdmin ? ' selected' : '') + '>admin</option>' +
+              '</select>' +
+            '</td>' +
+            '<td>' +
+              '<select id="rowStatus_' + idx + '" style="padding:4px 6px; border:1px solid #cbd5e1; border-radius:5px; font-size:11.5px;">' +
+                '<option value="approved"' + (isApproved ? ' selected' : '') + '>approved</option>' +
+                '<option value="pending"' + (!isApproved ? ' selected' : '') + '>pending</option>' +
+              '</select>' +
+            '</td>' +
+            '<td>' +
+              '<div style="display:flex; gap:5px; justify-content:center; flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-sm btn-purple" onclick="saveAdminUserRow(' + idx + ')">Save to Sheet</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" onclick="deleteAdminUserRow(' + idx + ')">Delete</button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+      });
+    }
+
+    async function handleAdminAddUser(e) {
+      e.preventDefault();
+      const name = document.getElementById('adminNewName').value.trim();
+      const username = document.getElementById('adminNewUsername').value.trim();
+      const password = document.getElementById('adminNewPassword').value.trim();
+      const role = document.getElementById('adminNewRole').value;
+      const status = document.getElementById('adminNewStatus').value;
+      if (!name || !username || !password) return;
+
+      let users = (adminSheetUsersCache || getUsers()).slice();
+      if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        showToast("Username '" + username + "' already exists!");
+        return;
+      }
+
+      const newRecord = { name, username, password, role, status };
+      users.push(newRecord);
+      renderAdminUserList(users);
+
+      document.getElementById('adminNewName').value = "";
+      document.getElementById('adminNewUsername').value = "";
+      document.getElementById('adminNewPassword').value = "";
+
+      const synced = await syncUserMutationToSheet({
+        action: "addUser",
+        user: newRecord,
+        name,
+        username,
+        password,
+        role,
+        status
+      }, users);
+      showToast(synced ? "Added '" + username + "' and updated Google Sheet!" : "Added '" + username + "' locally.");
+    }
+
+    async function saveAdminUserRow(idx) {
+      let users = (adminSheetUsersCache || getUsers()).slice();
+      const current = users[idx];
+      if (!current) return;
+
+      const updatedName = document.getElementById("rowName_" + idx).value.trim() || current.name;
+      const updatedPass = document.getElementById("rowPass_" + idx).value.trim();
+      const updatedRole = document.getElementById("rowRole_" + idx).value;
+      const updatedStatus = document.getElementById("rowStatus_" + idx).value;
+
+      if (!updatedPass) {
+        showToast("Password cannot be empty.");
+        return;
+      }
+
+      const updatedRecord = {
+        name: updatedName,
+        username: current.username,
+        password: updatedPass,
+        role: updatedRole,
+        status: updatedStatus
+      };
+      users[idx] = updatedRecord;
+      renderAdminUserList(users);
+
+      const synced = await syncUserMutationToSheet({
+        action: "updateUser",
+        user: updatedRecord,
+        name: updatedName,
+        username: current.username,
+        password: updatedPass,
+        role: updatedRole,
+        status: updatedStatus
+      }, users);
+
+      showToast(synced ? "Updated '" + current.username + "' in Google Sheet!" : "Updated '" + current.username + "' locally.");
+    }
+
+    async function deleteAdminUserRow(idx) {
+      let users = (adminSheetUsersCache || getUsers()).slice();
+      const target = users[idx];
+      if (!target) return;
+
+      const activeUser = (sessionStorage.getItem('loggedInUsername') || "").toLowerCase();
+      if (target.username.toLowerCase() === activeUser) {
+        showToast("You cannot delete the currently logged-in account.");
+        return;
+      }
+
+      const targetUsername = String(target.username || "").trim();
+      const sheetRowNumber = idx + 2;
+      users.splice(idx, 1);
+      renderAdminUserList(users);
+
+      setAdminSyncBanner("&#8635; Deleting '" + escapeHtmlAttr(targetUsername) + "' from Google Sheet...", false);
+
+      const synced = await syncUserMutationToSheet({
+        action: "deleteUser",
+        deleteAction: "delete",
+        username: targetUsername,
+        targetUsername: targetUsername,
+        rowIndex: sheetRowNumber,
+        id: targetUsername
+      }, users);
+
+      if (synced) {
+        await refreshAdminUsersFromSheet(true);
+        setAdminSyncBanner("&#10003; Permanently removed '" + escapeHtmlAttr(targetUsername) + "' from Admin Panel & Google Sheet.", false);
+        showToast("Deleted '" + targetUsername + "' from Admin Panel & Google Sheet!");
+      } else {
+        showToast("Deleted '" + targetUsername + "' locally (check Google Apps Script deleteUser handler).");
+      }
+    }
+
+    function initContourAuth() {
+      if (sessionStorage.getItem('isEarthworkLoggedIn') === 'true') {
+        const lm = document.getElementById('loginModal');
+        if (lm) lm.classList.add('hidden');
+        checkAdminRoleUI();
+      } else {
+        refreshLoginCaptcha();
+        const lm = document.getElementById('loginModal');
+        if (lm) lm.classList.remove('hidden');
+      }
+    }
+
     function bootCivilDTM() {
       if (_civilDtmBooted) return;
       _civilDtmBooted = true;
       try {
+        initContourAuth();
         attachCanvasEvents();
         resizeCanvas();
-        loadPresetTerrain('highway');
-        logCommand('CivilDTM Pro ready.');
+        startBlankProject(true);
+        logCommand('CivilDTM Pro ready (Blank Project). Click "Load Demo" for sample data.');
       } catch (err) {
         console.error('CivilDTM boot error:', err);
         showToast('Error initializing CivilDTM Pro. See console.');
